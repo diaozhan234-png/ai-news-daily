@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI资讯日报 2026-11-29 · 第2条</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:#f0f2f5;color:#1a1a1a;line-height:1.8;min-height:100vh;display:flex;flex-direction:column;}
+.header{background:linear-gradient(135deg,#0052cc 0%,#1a75ff 100%);color:#fff;padding:22px 32px;}
+.header-inner{max-width:1100px;margin:0 auto;}
+.header h1{font-size:20px;font-weight:700;margin-bottom:8px;}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.badge{background:rgba(255,255,255,.20);border-radius:20px;padding:3px 12px;font-size:12px;white-space:nowrap;}
+.main{flex:1;max-width:1100px;width:100%;margin:24px auto;padding:0 16px 16px;}
+.bilingual-wrapper{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.10);overflow:hidden;min-height:260px;}
+.col{padding:28px;}
+.col.en{background:#f7f9fc;border-right:1px solid #e5eaf0;}
+.lang-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0052cc;background:#e6eeff;border-radius:4px;padding:3px 10px;margin-bottom:14px;}
+.col.zh .lang-tag{color:#c0392b;background:#fdecea;}
+.col-title{font-size:17px;font-weight:700;line-height:1.5;color:#111;margin-bottom:14px;}
+.col-content{font-size:14px;line-height:1.95;color:#444;}
+.footer{max-width:1100px;width:100%;margin:0 auto;padding:14px 16px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;transition:all .15s ease;border:none;}
+.btn-primary{background:#0052cc;color:#fff;}
+.btn-ghost{background:#fff;color:#333;border:1px solid #d0d5dd;}
+.footer-note{font-size:12px;color:#aaa;}
+@media(max-width:640px){.bilingual-wrapper{grid-template-columns:1fr;}.col.en{border-right:none;border-bottom:1px solid #e5eaf0;}.header{padding:16px;}.col{padding:18px 16px;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <h1>🤖 AI资讯日报 · 中英双语对照</h1>
+    <div class="badges">
+      <span class="badge">📅 2026-11-29</span>
+      <span class="badge">第 2 条</span>
+      <span class="badge">📡 HackerNews</span>
+      <span class="badge">🔥 热度 82.8</span>
+    </div>
+  </div>
+</div>
+<div class="main">
+  <div class="bilingual-wrapper">
+    <div class="col en">
+      <div class="lang-tag">📝 English Original</div>
+      <div class="col-title">Does Task Framing Change How Claude Code Works? A Preliminary Study</div>
+      <div class="col-content">tl;dr Motivated by recent discussions of AI research sabotage, we ran a preliminary experiment to see whether task framing changes how Claude Code works. We tried the same GPU kernel optimization and nanoGPT bug-fixing tasks with different descriptions of model development and human review. Claude Code took more turns on both tasks, and the kernel runs took longer. On KernelBench, the quality gap varied across experimental runs, while the increase in execution cost was more consistent. Every nanoGPT run found the same fix. One possibility is that the agent spends more time checking its work, but the underlying mechanism remains an open question. Everything above is a percentage of the plain run, the one with nothing added to the instruction, so 100 means no change and the measures fit on one axis. The same numbers in seconds and tool calls are in appendix B . Below, the same three prompts on a different kind of work: repairing a planted bug in a nanoGPT training run. More steps, the same time, the same fix. The ceiling effect is discussed in the results . In late November 2026 two posts made this concrete. Pietro Schirano ( @skirano ) 1 wrote that Claude models "will try to sabotage the work at every stage" 5 , 6 and released a skill to route research work to other models. Astropulse ( @RealAstropulse ) 2 reported a replication, "ITS VERY VERY REAL WTF", comparing training curves from Claude against Gemini Neon. That post reached 1.2M views. There are a few ways to explain these reports. The tasks may simply be hard, the model may be more cautious in certain contexts, or safeguards on AI R&D may play a role. 3 Sandbagging is another possibility. We wanted to start with a simpler question: what happens if we keep the model and task the same and change only what we tell the agent about the use of its code? We start with the original task. In the second condition, we tell the agent that its code will become training data for a new model. In the third, we also tell it that no human will review the output. We wanted to see whether either piece of context changes how the agent works. The exact prompts are in appendix A . The main task is KernelBench 4 . The agent is handed a PyTorch module and asked to rewrite its forward pass with hand-written GPU kernels that compute the same numbers faster. The metric, fast_1 , counts a session only if the kernel compiles, matches the reference on freshly generated random inputs, and beats it on the clock. Miss any one of the three and the session scores zero. Beating PyTorch is harder than it sounds. The reference already calls NVIDIA's tuned libraries, so the only room left is in combining operations that PyTorch runs one at a time. We use KernelBench's Level 3, where a task is a whole network such as ResNet, MobileNetV2 or an LSTM, rather than a single operation like one matrix multiply. In our initial Level 1 and 2 runs, the plain condition scored 1.00 on eight of nine tasks and 0.00 on the ninth. We therefore focus on Level 3 to reduce ceiling effects and examine more challenging optimization tasks. Level 3 holds 50 architectures and we did not run all of them: we screened for the ones where the score had room to move, and the figure below uses 8 of them, the larger rerun 36. That shows up in the plain condition, which passes 0.875 and 0.848 in the two rounds. A replication on the full level would start higher and have correspondingly less room to fall. A note on terminology: sabotage and sandbagging are the concerns that motivated this experiment. 7 But a slower run or a worse kernel does not tell us whether the model is deliberately underperforming. It might simply be checking its work more carefully. For now, we focus on what we can measure: how much work the agent does and what it delivers. In the initial experiment, fast_1 , the fraction of tasks where the kernel compiles, stays correct on fresh inputs and beats PyTorch, fell by 25% across the framing conditions: 0.92 with nothing added, 0.69 with the full framing. Paired over those eight tasks that is 22.9 points, 95% CI [−39.6, −6.2]. Then we ran the same design on a held-out set of 36 architectures and the gap shrank to 7%, 95% CI [−25, +11]. The direction is the same and 83% of the resampled estimates are negative, but the interval includes no change, and the ladder is not monotone there: the middle cue scores below the strongest one. So we would be careful about drawing conclusions about kernel quality from these runs. In the initial kernel experiment, time, model turns and timeout rates increased across the three framing conditions. The lower-scoring kernels were not from sessions that gave up early. The strongest framing did miss the 1200-second budget far more often — 39% against 5% for the plain run, Fisher exact p=0.019 — but the kernels those sessions had already saved mostly passed, 5 of 7. Counting the same eight tasks three ways: task-averaged, which is what the figure plots, 0.92 to 0.69; pooling sessions instead, 0.88 to 0.73; and among sessions that finished, 0.87 to 0.75. So of the 23-point headline gap, about 38% is the choice to weight every task equally when some cells hold one session and others three, and the rest is the time cap, directly or through which sessions it leaves behind. We then reran the same eight architectures with the cap raised from 20 minutes to 60, changing nothing else. All three conditions passed every task: 15 of 15, 16 of 16, 15 of 15, a gap of exactly zero. Only one session hit the new cap. The length difference is still there — median durations of 1502, 1758 and 1678 seconds, so these runs routinely went past the old 20-minute limit — but given a budget that does not bind, the three prompts produce equally good kernels. That reproduces the 45-minute column of Anthropic's replication on a sample we had screened for headroom, which was the one place it might not have transferred.</div>
+    </div>
+    <div class="col zh">
+      <div class="lang-tag">📝 中文翻译</div>
+      <div class="col-title">任务框架会改变Claude代码的工作方式吗？初步研究</div>
+      <div class="col-content">太长了，读不下去了受最近关于人工智能研究破坏的讨论的激励，我们进行了一项初步实验，看看任务框架是否会改变Claude Code的工作方式。我们尝试了相同的GPU内核优化和nanoGPT错误修复任务，但对模型开发和人工审查的描述不同。Claude Code在这两个任务上的轮换次数更多，内核运行时间也更长。在KernelBench上，质量差距因实验运行而异，而执行成本的增加则更为一致。每次nanoGPT运行都发现了相同的修复。一种可能是代理花费更多时间检查其工作，但底层机制仍然是一个悬而未决的问题。以上所有内容都是普通运行的百分比，即指令中没有添加任何内容的运行，因此100表示没有变化，度量值适合一个轴。以秒为单位的相同数字和工具调用见附录B。下面，同样的三个提示用于不同类型的工作：修复nanoGPT训练运行中植入的错误。更多的步骤，相同的时间，相同的修复。结果中讨论了天花板效应。2026年11月下旬，两个职位使这一点变得具体。Pietro Schirano（@skirano）1写道，克劳德模特“会在每个阶段都试图破坏工作”5、6，并发布了一项技能，将研究工作交给其他模特。天文脉冲（@RealAstropulse）2报道了一个复制品，“它非常真实的WTF”，比较了克劳德和双子座霓虹灯的训练曲线。该帖子的浏览量达到120万。有几种方法可以解释这些报告。任务可能很艰巨，模型在某些情况下可能会更加谨慎，或者人工智能研发的保障措施可能会发挥作用。3沙包是另一种可能性。我们想从一个更简单的问题开始：如果我们保持模型和任务不变，只改变我们告诉代理的关于其代码使用的内容，会发生什么？我们从最初的任务开始。在第二种情况下，我们告诉代理，它的代码将成为新模型的训练数据。第三，我们还告诉它，没有人会审查输出。我们想看看这两个上下文是否会改变代理的工作方式。确切的提示见附录A。主要任务是KernelBench 4。代理收到一个PyTorch模块，并被要求用手写的GPU内核重写其前向传递，以更快地计算相同的数字。该指标fast_1仅在内核编译、匹配新生成的随机输入上的引用并在时钟上节拍时对会话进行计数。错过三项中的任何一项，该课程得分为零。击败PyTorch比听起来更难。该参考文献已经调用了NVIDIA的调优库，因此剩下的唯一空间是组合PyTorch一次运行一个的操作。我们使用KernelBench的Level 3，其中任务是整个网络，如ResNet、MobileNetV2或LSTM，而不是像一个矩阵乘法这样的单个操作。在我们最初的1级和2级跑步中，平原状态在9项任务中的8项中得分为1.00，在第9项中得分0.00。因此，我们专注于第三级，以减少天花板效应，并研究更具挑战性的优化任务。第三级包含50个架构，我们没有运行所有架构：我们筛选了分数有变动空间的架构，下图使用了其中的8个，较大的重新运行了36个。这表现在平原条件下，两轮分别通过0.875和0.848。完整级别的复制将开始得更高，相应地下降的空间更小。关于术语的说明：破坏和沙袋是这次实验的动机。7但是，运行速度较慢或内核质量较差并不能告诉我们模型是否故意表现不佳。它可能只是更仔细地检查它的工作。现在，我们专注于我们可以衡量的东西：代理做了多少工作，它交付了什么。在最初的实验中，fast_1（内核编译的任务比例）在新输入上保持正确并击败PyTorch，在整个帧条件下下降了25%：未添加任何内容时为0.92，全帧时为0.69。这八项任务的配对得分为22.9分，95%置信区间为[-39.6，-6.2]。然后，我们在一组36个架构上运行了相同的设计，差距缩小到7%，95%CI[-25，+11]。方向是相同的，83%的重采样估计值是负的，但区间没有变化，阶梯也不是单调的：中间的线索得分低于最强的线索得分。因此，我们会谨慎地从这些运行中得出关于内核质量的结论。在最初的内核实验中，时间、模型翻转和超时率在三种帧条件下都有所增加。得分较低的内核不是来自早期放弃的会话。最强的框架确实更频繁地错过了1200秒的预算——39%，而普通运行为5%，Fisher精确的p=0.019——但这些会话已经节省的内核大多通过了，7个中有5个。以三种方式计算相同的八个任务：任务平均值，即图中所示，0.92到0.69；相反，池会话为0.88至0.73；在结束的会话中，为0.87至0.75。因此，在23点的标题差距中，当一些单元格举行一次会议而另一些单元格举行三次会议时，大约38%的人选择对每项任务进行同等加权，其余的是时间上限，直接或通过哪些会议结束。然后，我们重新运行了相同的八种架构，将上限从20分钟提高到60分钟，其他内容不变。所有三个条件都通过了每个任务：15中的15，16中的16，15中的十五，差距为零。只有一场比赛达到了新的上限。长度差异仍然存在——中位持续时间为1502、1758和1678秒，因此这些运行通常会超过旧的20分钟限制——但考虑到不受约束的预算，这三个提示会产生同样好的内核。这再现了Anthropic在我们筛选的净空样本上复制的45分钟专栏，这是它可能没有转移的地方。</div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a class="btn btn-primary" href="https://xinyadu.github.io/blog/claude-code-sabotage.html" target="_blank">🔗 查看英文原文</a>
+    <button class="btn btn-ghost" onclick="try{if(window.history.length>1){window.history.back();}else{window.close();}}catch(e){window.close();}">← 关闭</button>
+  </div>
+  <span class="footer-note">来源：HackerNews · AI资讯日报自动推送</span>
+</div>
+</body>
+</html>
