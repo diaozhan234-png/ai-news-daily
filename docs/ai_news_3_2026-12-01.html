@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI资讯日报 2026-12-01 · 第3条</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:#f0f2f5;color:#1a1a1a;line-height:1.8;min-height:100vh;display:flex;flex-direction:column;}
+.header{background:linear-gradient(135deg,#0052cc 0%,#1a75ff 100%);color:#fff;padding:22px 32px;}
+.header-inner{max-width:1100px;margin:0 auto;}
+.header h1{font-size:20px;font-weight:700;margin-bottom:8px;}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.badge{background:rgba(255,255,255,.20);border-radius:20px;padding:3px 12px;font-size:12px;white-space:nowrap;}
+.main{flex:1;max-width:1100px;width:100%;margin:24px auto;padding:0 16px 16px;}
+.bilingual-wrapper{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.10);overflow:hidden;min-height:260px;}
+.col{padding:28px;}
+.col.en{background:#f7f9fc;border-right:1px solid #e5eaf0;}
+.lang-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0052cc;background:#e6eeff;border-radius:4px;padding:3px 10px;margin-bottom:14px;}
+.col.zh .lang-tag{color:#c0392b;background:#fdecea;}
+.col-title{font-size:17px;font-weight:700;line-height:1.5;color:#111;margin-bottom:14px;}
+.col-content{font-size:14px;line-height:1.95;color:#444;}
+.footer{max-width:1100px;width:100%;margin:0 auto;padding:14px 16px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;transition:all .15s ease;border:none;}
+.btn-primary{background:#0052cc;color:#fff;}
+.btn-ghost{background:#fff;color:#333;border:1px solid #d0d5dd;}
+.footer-note{font-size:12px;color:#aaa;}
+@media(max-width:640px){.bilingual-wrapper{grid-template-columns:1fr;}.col.en{border-right:none;border-bottom:1px solid #e5eaf0;}.header{padding:16px;}.col{padding:18px 16px;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <h1>🤖 AI资讯日报 · 中英双语对照</h1>
+    <div class="badges">
+      <span class="badge">📅 2026-12-01</span>
+      <span class="badge">第 3 条</span>
+      <span class="badge">📡 HackerNews</span>
+      <span class="badge">🔥 热度 82.2</span>
+    </div>
+  </div>
+</div>
+<div class="main">
+  <div class="bilingual-wrapper">
+    <div class="col en">
+      <div class="lang-tag">📝 English Original</div>
+      <div class="col-title">Initial Assessment of Anthropic's Findings on Lattice Cryptography (CIRG)</div>
+      <div class="col-content">On November 16th, Anthropic shared with several of us a collection of mathematical results about lattice cryptography , a leading category of “post-quantum” cryptography (PQC) — the term for cryptosystems meant to be secure against attacks by future quantum computers. We welcome cryptographic research of this kind by frontier AI labs, with responsible disclosure of the results. Anthropic’s findings relate to two flavors of lattices: structured ones and unstructured ones. A family of structured lattices called module lattices forms the basis of several NIST PQC standards. Unstructured lattices are the foundation for other cryptosystems that are less efficient, but may offer fewer avenues for attack. Anthropic’s most prominent claim is a quantum, quasi-polynomial-time algorithm for attacking certain module-lattice problems, including some versions of Ring- and Module-LWE. 1 This is discussed below. By contrast, Anthropic said it found no improvement in classical (non-quantum) attacks on any mainstream lattice cryptosystems of either flavor, or in quantum attacks on the unstructured ones. Moreover, other findings in its report strengthen the theoretical foundation for cryptography based on unstructured lattices. We view this as meaningful evidence in support of the post-quantum security of mainstream unstructured-lattice systems. At present, when applied to NIST’s structured-lattice standards (currently ML-KEM and ML-DSA), Anthropic’s attack algorithm requires vastly more computation than the best previously known attacks. Those earlier attacks are already far beyond practical reach, and the scale of the new attack is galactic . 2 Moreover, the attack requires large-scale quantum computation, which is far more costly to carry out than classical computation of comparable scale. The significance of the new attack is asymptotic : it says that if these standards were scaled up in a certain way, their quantum security would increase much more slowly than previously believed. 3 This asymptotic improvement comes from exploiting the kind of algebraic structure used in these standards. It is reasonable to expect that the attack will be improved in the near future. A key question is whether such improvements will actually reduce the cost of breaking the NIST standards or other practical structured-lattice systems. We recommend continuing the transition to post-quantum cryptography. At present, the reported attack falls far short of compromising the current NIST standards, and delaying the transition would prolong reliance on existing systems that can be broken with far fewer quantum resources than this new attack requires. Researchers should continue to assess whether these or other techniques could threaten the standards’ intended security. We recommend that those adopting the current NIST standards choose the highest security level each application can support. We also encourage hybrids that combine schemes based on different mathematical foundations, and we recommend designing agile systems so that individual schemes can be replaced quickly if the need arises. To provide a wider choice of alternatives, we strongly recommend that NIST and other bodies prioritize standardizing additional public-key cryptosystems based on diverse designs, even at some cost in efficiency. Finally, we urge frontier AI labs to work with the cryptographic community to assess the systems we rely on today and those we may rely on tomorrow, and to share their findings — including what they tried, which systems resisted attack, and how much effort they devoted to each. This collaboration should be part of a broader investment in cryptanalysis and in the design of more resilient cryptographic systems.</div>
+    </div>
+    <div class="col zh">
+      <div class="lang-tag">📝 中文翻译</div>
+      <div class="col-title">Anthropic关于格密码学（CIRG）发现的初步评估</div>
+      <div class="col-content">11月16日，Anthropic与我们几个人分享了一系列关于晶格密码学的数学结果，晶格密码学是“后量子”密码学（PQC）的一个主要类别，PQC是指能够抵御未来量子计算机攻击的密码系统。我们欢迎前沿人工智能实验室进行此类加密研究，并负责任地披露研究结果。Anthropic的发现涉及两种类型的晶格：结构化晶格和非结构化晶格。一个称为模块晶格的结构化晶格家族构成了几个NIST PQC标准的基础。非结构化晶格是其他效率较低但可能提供较少攻击途径的密码系统的基础。Anthropic最突出的主张是一种量子拟多项式时间算法，用于解决某些模格问题，包括一些版本的Ring和module LWE。下文将对此进行讨论。相比之下，Anthropic表示，无论是对任何主流晶格密码系统的经典（非量子）攻击，还是对非结构化系统的量子攻击，都没有发现任何改进。此外，其报告中的其他发现加强了基于非结构化晶格的密码学的理论基础。我们认为这是支持主流非结构化晶格系统后量子安全性的有意义的证据。目前，当应用于NIST的结构化晶格标准（目前为ML-KEM和ML-DSA）时，Anthropic的攻击算法需要比以前已知的攻击多得多的计算量。那些早期的攻击已经远远超出了实际范围，而新攻击的规模是银河系的。2此外，攻击需要大规模的量子计算，这比类似规模的经典计算要昂贵得多。新攻击的意义是渐进的：它说，如果这些标准以某种方式扩大，它们的量子安全性将比以前认为的要慢得多。3这种渐近改进来自于利用这些标准中使用的代数结构。可以合理地预期，攻击将在不久的将来得到改善。一个关键问题是，这些改进是否真的会降低违反NIST标准或其他实用结构化晶格系统的成本。我们建议继续向后量子密码学过渡。目前，报告的攻击远未达到当前NIST标准的要求，推迟过渡将延长对现有系统的依赖，而现有系统可以用比这种新攻击所需少得多的量子资源来破坏。研究人员应继续评估这些或其他技术是否会威胁到标准的预期安全性。我们建议采用当前NIST标准的人选择每个应用程序可以支持的最高安全级别。我们还鼓励基于不同数学基础的混合方案，我们建议设计敏捷系统，以便在需要时可以快速替换单个方案。为了提供更广泛的替代方案选择，我们强烈建议NIST和其他机构优先考虑基于不同设计的额外公钥密码系统的标准化，即使在效率方面存在一些成本。最后，我们敦促前沿人工智能实验室与加密社区合作，评估我们今天依赖的系统和我们明天可能依赖的系统，并分享他们的发现——包括他们尝试了什么，哪些系统抵抗了攻击，以及他们为每个系统投入了多少努力。这种合作应该是密码分析和设计更具弹性的密码系统的更广泛投资的一部分。</div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a class="btn btn-primary" href="https://cirg.org/statements/1/?dedupe" target="_blank">🔗 查看英文原文</a>
+    <button class="btn btn-ghost" onclick="try{if(window.history.length>1){window.history.back();}else{window.close();}}catch(e){window.close();}">← 关闭</button>
+  </div>
+  <span class="footer-note">来源：HackerNews · AI资讯日报自动推送</span>
+</div>
+</body>
+</html>
