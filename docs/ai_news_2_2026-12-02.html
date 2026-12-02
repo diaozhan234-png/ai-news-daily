@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI资讯日报 2026-12-02 · 第2条</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:#f0f2f5;color:#1a1a1a;line-height:1.8;min-height:100vh;display:flex;flex-direction:column;}
+.header{background:linear-gradient(135deg,#0052cc 0%,#1a75ff 100%);color:#fff;padding:22px 32px;}
+.header-inner{max-width:1100px;margin:0 auto;}
+.header h1{font-size:20px;font-weight:700;margin-bottom:8px;}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.badge{background:rgba(255,255,255,.20);border-radius:20px;padding:3px 12px;font-size:12px;white-space:nowrap;}
+.main{flex:1;max-width:1100px;width:100%;margin:24px auto;padding:0 16px 16px;}
+.bilingual-wrapper{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.10);overflow:hidden;min-height:260px;}
+.col{padding:28px;}
+.col.en{background:#f7f9fc;border-right:1px solid #e5eaf0;}
+.lang-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0052cc;background:#e6eeff;border-radius:4px;padding:3px 10px;margin-bottom:14px;}
+.col.zh .lang-tag{color:#c0392b;background:#fdecea;}
+.col-title{font-size:17px;font-weight:700;line-height:1.5;color:#111;margin-bottom:14px;}
+.col-content{font-size:14px;line-height:1.95;color:#444;}
+.footer{max-width:1100px;width:100%;margin:0 auto;padding:14px 16px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;transition:all .15s ease;border:none;}
+.btn-primary{background:#0052cc;color:#fff;}
+.btn-ghost{background:#fff;color:#333;border:1px solid #d0d5dd;}
+.footer-note{font-size:12px;color:#aaa;}
+@media(max-width:640px){.bilingual-wrapper{grid-template-columns:1fr;}.col.en{border-right:none;border-bottom:1px solid #e5eaf0;}.header{padding:16px;}.col{padding:18px 16px;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <h1>🤖 AI资讯日报 · 中英双语对照</h1>
+    <div class="badges">
+      <span class="badge">📅 2026-12-02</span>
+      <span class="badge">第 2 条</span>
+      <span class="badge">📡 Ars Technica</span>
+      <span class="badge">🔥 热度 87.2</span>
+    </div>
+  </div>
+</div>
+<div class="main">
+  <div class="bilingual-wrapper">
+    <div class="col en">
+      <div class="lang-tag">📝 English Original</div>
+      <div class="col-title">Forget the hyperbole. Here's what Anthropic's encryption paper really means.</div>
+      <div class="col-content">Over the weekend, much of the security world was in a tizzy over the possibility that an AI-assisted research paper describing a new encryption attack meant “ It’s the End of the World as We Know It .” Now that the paper has been published, another song comes to mind: “ Is That All There Is ?” The unwarranted fear was stoked by hyperbolic headlines and social media posts suggesting a then-forthcoming paper, drafted with the help of Anthropic AI models, would reveal a practical method for defeating the cryptography systems the world relies on today. Once it was finally released, the paper described nothing of the sort. Instead, it describes a wildly theoretical attack against a form of post-quantum cryptography known as MLWE, short for module learning with errors. MLWE forms the basis of two current PQC standards: ML-KEM and ML-DSA. To appreciate just how fantastical the attack is, consider this: when applied to ML-KEM-512—the weakest form of ML-KEM—the algorithm produces intermediate mathematical problems with more than 2 10,400 , or roughly 10 3,131 , dimensions. Each dimension represents an independent coordinate in the mathematical space being analyzed. For perspective, the observable universe is estimated to contain roughly 10 80 atoms. The requirements for breaking ML-DSA are equally impractical. A panel of researchers said that the cost of 2 1,000 quantum operations required for an attack “would be far below its cost for the smallest parameter sets (ML-KEM-512 and ML-DSA-44).” In practical terms, that means the algorithm poses zero danger. If Anthropic had been looking for a way to distract the world from its less-than-spectacular IPO two weeks ago, the pre-announcement of the paper succeeded brilliantly. “If you had an ML-KEM public key you wanted to break, and infinite compute and time available, you could try every possible private key and you would be done a lot faster than with the Anthropic attack (the end of the universe would catch up with you in either case, but compared to each other, the Anthropic one still takes an eternity),” Sophie Schmieg, a PQC expert at Google, told Ars. “That’s why I’m saying the paper should not have gone through the press cycle.” None of this, though, is to say that the paper is meaningless. Far from it, the attack exploits unexpected properties of the mathematics involved in MLWE forms of encryption. Specifically, the “hardness”—meaning resistance to attacks—of MLWE may not be as great as mathematicians and engineers thought. What the Anthropic models helped discover is an algorithm that, in theory, can use a quantum computer to solve MLWE-based problems in what is known as “quasi-polynomial” time. Until now, MLWE—like all other encryption algorithms considered safe—was thought to be based on problems that can only be solved in exponential time. That would mean that for every bit added to the key length, a brute-force attack—in which an adversary tries every possible key until landing on the right one—takes twice as long. In essence, the paper shows that as keys for MLWE-based problems increase to astronomical sizes, the doubling eventually stops in attacks using quantum computers. This property is described as asymptotic, meaning that an algorithm scales efficiently as problems grow. Eli Ben-Sasson, co-founder and CEO of StarkWare and co-inventor of a hash-based PQC cryptosystem, put it this way: “The safety margin on structured lattices just got thinner, and it was an AI that found the crack.” And that, strictly speaking, means that MWLE problems aren’t as safe in a post-quantum world as previously thought. The entire advantage quantum computing has in breaking RSA and ECC is that Shor’s Algorithm can solve the underlying problems—integer factorization and discrete logarithm, respectively—not in exponential time, but in polynomial time, in which the time increases by constant increment. The quasi-polynomial time that the Anthropic algorithm requires is a rate of growth that’s faster than polynomial but slower than exponential. Here, the computational work required increases relatively moderately as a problem gets larger rather than exploding exponentially. For mathematicians, this can be expressed as a running time of n polylog(n) . “For cryptographers, the paper title is pretty self-explanatory, but for those tuning in from home: the upshot is that some of the main forms of ‘post-quantum’ cryptography that people had been switching to, on the advice of standards bodies like NIST, are not really ‘post-quantum’ at all,” encryption expert Scott Aaronson wrote Monday . He went on to acknowledge that the number of incremental constants in the algorithm made the attack impractical. The findings nonetheless will likely push cryptographers to rethink their use of MLWE and other forms of “structured” lattice encryption, he said. “Unstructured” lattices, which have always been considered to have more hardness than structured ones, remain unscathed. “As long as it’s ‘merely’ a matter of constants, our experience in CS [computer science] has been that dramatically improving constants is *usually* just a question of time and effort,” he told Ars. “The point is that we’re no longer protected against future algorithmic advances by the problem inherently requiring exponential scaling for a quantum computer (because it doesn’t).” Ben-Sasson provided a more detailed explanation of the attack: In non-technical language: lattice cryptography hides secrets in an enormous, many-dimensional crystal-like structure. To make the new standards fast and compact, their designers built a repeating pattern into that crystal. The AI found a quantum shortcut that exploits the pattern. At the sizes used today, the shortcut is far longer than the normal route, so it’s useless in practice. But it shows the pattern itself can be a point of weakness. To put it more technically, the new quantum algorithm attacks module lattices, and its advantage grows with the ring degree.</div>
+    </div>
+    <div class="col zh">
+      <div class="lang-tag">📝 中文翻译</div>
+      <div class="col-title">忘掉夸张吧。这就是Anthropic的加密论文的真正含义。</div>
+      <div class="col-content">上周末，安全界的大部分人都对一篇描述新加密攻击的人工智能辅助研究论文意味着“我们所知道的世界末日”的可能性感到震惊。现在这篇论文已经发表，我想起了另一首歌：“这就是全部吗？”夸张的头条新闻和社交媒体帖子加剧了这种无端的恐惧，这些帖子表明，在Anthropic AI模型的帮助下起草的一篇即将发表的论文将揭示一种击败当今世界依赖的密码系统的实用方法。一旦最终发布，这篇论文就没有描述任何此类内容。相反，它描述了一种对后量子密码学形式MLWE的疯狂理论攻击，MLWE是带错误的模块学习的缩写。MLWE构成了两个现行PQC标准的基础：ML-KEM和ML-DSA。要理解这种攻击有多么荒诞，请考虑一下：当应用于ML-KEM-512（ML-KEM的最弱形式）时，该算法会产生超过210400个维度的中间数学问题。每个维度代表被分析的数学空间中的一个独立坐标。从长远来看，可观测的宇宙估计大约包含1080个原子。打破ML-DSA的要求同样不切实际。一组研究人员表示，攻击所需的21000次量子操作的成本“将远低于最小参数集（ML-KEM-512和ML-DSA-44）的成本”。实际上，这意味着该算法没有危险。如果Anthropic两周前一直在寻找一种方法来分散世界对其不太引人注目的IPO的注意力，那么该论文的预先公告取得了巨大的成功。谷歌的PQC专家Sophie Schmieg告诉Ars：“如果你有一个你想破解的ML-KEM公钥，并且有无限的计算和时间，你可以尝试每一个可能的私钥，你会比人类攻击更快地完成（在任何一种情况下，宇宙的尽头都会追上你，但与彼此相比，人类攻击仍然需要永恒）。”。“这就是为什么我说这份报纸不应该经历新闻周期。”不过，这并不是说这份报纸毫无意义。远非如此，该攻击利用了MLWE加密形式中涉及的数学的意外特性。具体来说，MLWE的“硬度”（即抗攻击性）可能没有数学家和工程师想象的那么高。Anthropic模型帮助发现的是一种算法，理论上可以使用量子计算机在所谓的“准多项式”时间内解决基于MLWE的问题。到目前为止，MLWE——就像所有其他被认为安全的加密算法一样——被认为是基于只能在指数时间内解决的问题。这意味着，对于密钥长度增加的每一个比特，暴力攻击——对手尝试所有可能的密钥，直到找到正确的密钥——需要两倍的时间。从本质上讲，该论文表明，随着基于MLWE的问题的密钥增加到天文数字大小，使用量子计算机的攻击最终会停止翻倍。这个属性被描述为渐近的，这意味着算法随着问题的增长而有效地扩展。StarkWare的联合创始人兼首席执行官、基于哈希的PQC密码系统的共同发明人Eli Ben Sasson这样说：“结构化晶格的安全裕度变得越来越薄，是人工智能发现了裂缝。”严格来说，这意味着MWLE问题在后量子世界中并不像以前认为的那样安全。量子计算在破解RSA和ECC方面的全部优势在于，Shor算法可以解决潜在问题——分别是整数因式分解和离散对数——不是在指数时间内，而是在多项式时间内，其中时间以常数增量增加。Anthropic算法所需的准多项式时间是一个比多项式快但比指数慢的增长率。在这里，随着问题变得更大，所需的计算工作量相对适度地增加，而不是呈指数级增长。对于数学家来说，这可以表示为n个polylog（n）的运行时间。加密专家Scott Aaronson周一写道：“对于密码学家来说，论文标题是不言自明的，但对于那些在家里收听的人来说：结果是，根据NIST等标准机构的建议，人们一直在转向的一些主要形式的‘后量子’密码学根本不是‘后量子‘。”。他接着承认，算法中增量常数的数量使得攻击不切实际。他说，尽管如此，这些发现可能会促使密码学家重新思考他们对MLWE和其他形式的“结构化”晶格加密的使用。“非结构化”晶格一直被认为比结构化晶格硬度更高，但仍然完好无损。他告诉Ars：“只要‘仅仅’是一个常数问题，我们在计算机科学领域的经验就是，大幅提高常数通常只是时间和精力的问题。”。“关键在于，我们不再受到量子计算机固有的指数缩放问题（因为它没有）对未来算法进步的保护。”Ben Sasson对这次攻击提供了更详细的解释：用非技术语言来说：晶格密码学在一个巨大的多维晶体状结构中隐藏着秘密。为了使新标准快速紧凑，他们的设计师在水晶中构建了一个重复的图案。人工智能发现了利用这种模式的量子捷径。以今天使用的尺寸，捷径比正常路线长得多，所以在实践中毫无用处。但它表明，这种模式本身可能是一个弱点。从技术上讲，新的量子算法攻击模格，其优势随着环度的增加而增长。</div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a class="btn btn-primary" href="https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/" target="_blank">🔗 查看英文原文</a>
+    <button class="btn btn-ghost" onclick="try{if(window.history.length>1){window.history.back();}else{window.close();}}catch(e){window.close();}">← 关闭</button>
+  </div>
+  <span class="footer-note">来源：Ars Technica · AI资讯日报自动推送</span>
+</div>
+</body>
+</html>
