@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI资讯日报 2026-12-03 · 第3条</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:#f0f2f5;color:#1a1a1a;line-height:1.8;min-height:100vh;display:flex;flex-direction:column;}
+.header{background:linear-gradient(135deg,#0052cc 0%,#1a75ff 100%);color:#fff;padding:22px 32px;}
+.header-inner{max-width:1100px;margin:0 auto;}
+.header h1{font-size:20px;font-weight:700;margin-bottom:8px;}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.badge{background:rgba(255,255,255,.20);border-radius:20px;padding:3px 12px;font-size:12px;white-space:nowrap;}
+.main{flex:1;max-width:1100px;width:100%;margin:24px auto;padding:0 16px 16px;}
+.bilingual-wrapper{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.10);overflow:hidden;min-height:260px;}
+.col{padding:28px;}
+.col.en{background:#f7f9fc;border-right:1px solid #e5eaf0;}
+.lang-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0052cc;background:#e6eeff;border-radius:4px;padding:3px 10px;margin-bottom:14px;}
+.col.zh .lang-tag{color:#c0392b;background:#fdecea;}
+.col-title{font-size:17px;font-weight:700;line-height:1.5;color:#111;margin-bottom:14px;}
+.col-content{font-size:14px;line-height:1.95;color:#444;}
+.footer{max-width:1100px;width:100%;margin:0 auto;padding:14px 16px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;transition:all .15s ease;border:none;}
+.btn-primary{background:#0052cc;color:#fff;}
+.btn-ghost{background:#fff;color:#333;border:1px solid #d0d5dd;}
+.footer-note{font-size:12px;color:#aaa;}
+@media(max-width:640px){.bilingual-wrapper{grid-template-columns:1fr;}.col.en{border-right:none;border-bottom:1px solid #e5eaf0;}.header{padding:16px;}.col{padding:18px 16px;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <h1>🤖 AI资讯日报 · 中英双语对照</h1>
+    <div class="badges">
+      <span class="badge">📅 2026-12-03</span>
+      <span class="badge">第 3 条</span>
+      <span class="badge">📡 HackerNews</span>
+      <span class="badge">🔥 热度 79.3</span>
+    </div>
+  </div>
+</div>
+<div class="main">
+  <div class="bilingual-wrapper">
+    <div class="col en">
+      <div class="lang-tag">📝 English Original</div>
+      <div class="col-title">Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth</div>
+      <div class="col-content">Previous message (by thread): [PATCH net v4] wireguard: drain per-peer queues with sentinels Messages sorted by: [ date ] [ thread ] [ subject ] [ author ] Hey folks, If you've been following the Internet lately, I'm sure you've noticed the recent chatter [1] about mathematical advances via AI that might impact cryptographic security. I wanted to email you all to let you know that the WireGuard Project is aware of this, and is actively charting a path forward. Firstly, it seems this is as good of a time as any to mention that WireGuard has a 256-bit pre-shared key option. If you have the ability to use this, and you're worried about the implications of the various advances being made, you might consider using it. If you can actually pre-share a key over a secure offline means, the security of the WireGuard protocol comes down to breaking that 256-bit ChaCha20 key, which isn't going to happen, rather than any asymmetric primitive. If you can't pre-share a key like that, you can run a variety of PQ key exchanges (which I suppose now has come to implicitly stand in for, "primitives that are not yet broken by AI"), or multiple of such key exchanges combined, through an established WireGuard tunnel, and then pop the result into the pre-shared key slot. I believe some VPN providers are already doing this. These are both good solutions as things stand now. Moving forward, I've already begun investigating updating the protocol for a WireGuard v2. This is not an invitation to "let's all design it in a mailing list thread" or something. Rather, this is to inform you that things are in the works. As you know, WireGuard is designed around "versioned crypto." It seems like as things are broken, and we need to roll out new primitives and new ideas, being able to increment the version when needed is a good thing. When things are broken (well, hopefully before things are broken), we'll roll out new software, just like every other software issue that gets fixed. I should be frank though - it is certainly challenging (though hopefully not impossible) to come up with something really elegant that preserves all the properties we know and love about WireGuard, using the current crop of PQ crypto primitives. ECC was really in an ergonomic sweet spot, which we'll have to move on from. But so it goes. Cryptanalytic progress moves forward, and so will WireGuard. Jason [1] https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/ Previous message (by thread): [PATCH net v4] wireguard: drain per-peer queues with sentinels Messages sorted by: [ date ] [ thread ] [ subject ] [ author ] More information about the WireGuard mailing list Previous message (by thread): [PATCH net v4] wireguard: drain per-peer queues with sentinels Messages sorted by: [ date ] [ thread ] [ subject ] [ author ] More information about the WireGuard mailing list</div>
+    </div>
+    <div class="col zh">
+      <div class="lang-tag">📝 中文翻译</div>
+      <div class="col-title">后量子WireGuard、WireGuard v2、正在进行的人工智能发现等等</div>
+      <div class="col-content">上一条消息（按线程）：[PATCH net v4]wireguard：使用哨兵对每个对等队列进行排水消息排序：[日期][线程][主题][作者]嘿，伙计们，如果你最近一直在关注互联网，我相信你已经注意到最近关于通过人工智能进行数学进步的讨论[1]，这可能会影响加密安全。我想给大家发电子邮件，让你们知道WireGuard项目已经意识到这一点，并正在积极规划前进的道路。首先，提到WireGuard有一个256位预共享密钥选项，这似乎是一个很好的时机。如果你有能力使用它，并且你担心正在取得的各种进步的影响，你可能会考虑使用它。如果你真的可以通过安全的离线方式预先共享密钥，WireGuard协议的安全性归结为破解256位ChaCha20密钥，这是不会发生的，而不是任何不对称的原语。如果你不能像这样预先共享密钥，你可以通过一个已建立的WireGuard隧道运行各种PQ密钥交换（我想现在已经隐含地代表了“尚未被AI破坏的原语”），或者组合多个这样的密钥交换，然后将结果弹出到预先共享的密钥槽中。我相信一些VPN提供商已经在这样做了。就目前的情况来看，这两个都是很好的解决方案。展望未来，我已经开始研究更新WireGuard v2的协议。这不是“让我们都在邮件列表线程中设计它”之类的邀请。相反，这是为了告诉你，事情正在进行中。如你所知，WireGuard是围绕“版本化加密”设计的。似乎随着事情的破裂，我们需要推出新的原语和新的想法，能够在需要时增加版本是一件好事。当东西坏了（好吧，希望在东西坏了之前），我们会推出新的软件，就像其他所有被修复的软件问题一样。不过，我应该坦率地说，使用当前的PQ加密原语，想出一个真正优雅的东西来保留我们所知道和喜爱的WireGuard的所有属性，这当然很有挑战性（尽管希望不是不可能）。ECC真的处于一个符合人体工程学的最佳位置，我们必须从这个位置继续前进。但事情就是这样。密码分析的进展向前推进，WireGuard也将如此。杰森[1]https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/上一条消息（按线程）：[PATCH net v4]wireguard：使用哨兵的每个对等队列的排水消息排序方式：[日期][线程][主题][作者]有关wireguard邮件列表的更多信息上一条信息（按线程）：[ATCH net v4]wireguard：用哨兵的每个对端队列的排水邮件排序方式：[日期][主题][作者]</div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a class="btn btn-primary" href="https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html" target="_blank">🔗 查看英文原文</a>
+    <button class="btn btn-ghost" onclick="try{if(window.history.length>1){window.history.back();}else{window.close();}}catch(e){window.close();}">← 关闭</button>
+  </div>
+  <span class="footer-note">来源：HackerNews · AI资讯日报自动推送</span>
+</div>
+</body>
+</html>
