@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI资讯日报 2026-12-05 · 第4条</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:#f0f2f5;color:#1a1a1a;line-height:1.8;min-height:100vh;display:flex;flex-direction:column;}
+.header{background:linear-gradient(135deg,#0052cc 0%,#1a75ff 100%);color:#fff;padding:22px 32px;}
+.header-inner{max-width:1100px;margin:0 auto;}
+.header h1{font-size:20px;font-weight:700;margin-bottom:8px;}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.badge{background:rgba(255,255,255,.20);border-radius:20px;padding:3px 12px;font-size:12px;white-space:nowrap;}
+.main{flex:1;max-width:1100px;width:100%;margin:24px auto;padding:0 16px 16px;}
+.bilingual-wrapper{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.10);overflow:hidden;min-height:260px;}
+.col{padding:28px;}
+.col.en{background:#f7f9fc;border-right:1px solid #e5eaf0;}
+.lang-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0052cc;background:#e6eeff;border-radius:4px;padding:3px 10px;margin-bottom:14px;}
+.col.zh .lang-tag{color:#c0392b;background:#fdecea;}
+.col-title{font-size:17px;font-weight:700;line-height:1.5;color:#111;margin-bottom:14px;}
+.col-content{font-size:14px;line-height:1.95;color:#444;}
+.footer{max-width:1100px;width:100%;margin:0 auto;padding:14px 16px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;transition:all .15s ease;border:none;}
+.btn-primary{background:#0052cc;color:#fff;}
+.btn-ghost{background:#fff;color:#333;border:1px solid #d0d5dd;}
+.footer-note{font-size:12px;color:#aaa;}
+@media(max-width:640px){.bilingual-wrapper{grid-template-columns:1fr;}.col.en{border-right:none;border-bottom:1px solid #e5eaf0;}.header{padding:16px;}.col{padding:18px 16px;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <h1>🤖 AI资讯日报 · 中英双语对照</h1>
+    <div class="badges">
+      <span class="badge">📅 2026-12-05</span>
+      <span class="badge">第 4 条</span>
+      <span class="badge">📡 HackerNews</span>
+      <span class="badge">🔥 热度 82.4</span>
+    </div>
+  </div>
+</div>
+<div class="main">
+  <div class="bilingual-wrapper">
+    <div class="col en">
+      <div class="lang-tag">📝 English Original</div>
+      <div class="col-title">My OpenAI Dot made a discovery without me asking</div>
+      <div class="col-content">Since OpenAI unveiled dots in September 2026, I have been largely indifferent to the concept of an always-on agent. Dots were hyped as a “ new way to work with AI ” that “ should change the way you work ”, but I saw little reason to orchestrate my work through a lossy, AI middleman. Overall, I thought of my dot as little more than a gimmick; I asked it to monitor the internet for new updates to some problems I am interested in and mostly forgot about it. Over the past couple of months, I’ve received periodic updates that I open mostly to mark as read and move on. But today, I was legitimately surprised by my dot for the first time. At 4:00pm on December 4, 2026, it sent me the following: I found a 633-word code for A(32,12,15), three above the 630 in Brouwer’s table . I checked all 200,028 pairs: every word has weight 15, and the minimum distance is 12. Patch to Drake Stapleton’s 630-word seed , in hex: Remove: A8333726 FC23D114 C98F1CB0 8159AF86 9239C395 174781F2 Add: EA8F1198 CB86A4B4 7A20D197 5258A799 DE6BC404 2AB73360 1361A9DC AB52A706 0351CFB2 Wait, did you construct a new best-known constant weight code without me asking, just because you knew I was interested in the topic? What compute did you use? It clarified that it had set up the search without explicit prompting, using its hosted compute. Yes. You hadn’t asked me to search for this code. I knew you worked on constant-weight codes, so I took Drake Stapleton’s published 630-word code as a starting point. An initial search got to 632, then I found a three-out, four-in swap that got to 633. That’s a verified lower bound above Brouwer’s listed 630, not a proof that 633 is optimal. My search and verification used ordinary CPU compute in my hosted JavaScript runtime, not your computer. I enumerated the 2^20 words in the seed’s affine span, kept the 285,139 of weight 15, and looked for compatible swaps. The pass that found 633 took roughly 12 seconds, including setup; the follow-up scan and final verification took about 17 seconds. No GPU or separate paid compute. Drake Stapleton’s codes are dated to an email from December 2, 2026, just two days ago. It appears that when monitoring for new updates to the problem, dot found Stapleton’s results and decided to try improving them on its own. Following dot’s instructions, I reconstructed the code and independently verified its result, demonstrating A ( 32 , 12 , 15 ) ≥ 633 A(32, 12, 15) \ge 633 as claimed. Although the improvement appears to be low-hanging fruit, the apparent autonomy is surprising. Since dots use a persistent chat interface, it’s hard for me to know whether my dot’s initiative is a result of prompts I sent months ago. At the very least, I never told it to try to improve the bounds of a constant-weight code, and yet it took it upon itself to do it anyway.</div>
+    </div>
+    <div class="col zh">
+      <div class="lang-tag">📝 中文翻译</div>
+      <div class="col-title">我的OpenAI Dot在没有我问的情况下发现了</div>
+      <div class="col-content">自从OpenAI在2026年9月推出dots以来，我对永远在线的代理的概念基本上漠不关心。Dots被吹捧为“与人工智能合作的新方式”，“应该改变你的工作方式”，但我认为没有理由通过一个有损的人工智能中间人来编排我的工作。总的来说，我认为我的圆点只不过是一个噱头；我让它监控互联网上我感兴趣的一些问题的新更新，但大多都忘记了。在过去的几个月里，我收到了定期更新，我打开这些更新主要是为了标记为已读并继续前进。但今天，我第一次对我的点感到惊讶。2026年12月4日下午4点，它向我发送了以下信息：我在布劳威尔的表格中找到了一个633字的a代码（32,12,15），比630高出三个。我检查了所有200028对：每个单词的权重为15，最小距离为12。Drake Stapleton的630字种子补丁，十六进制：删除：A8333726 FC23D114 C98F1CB0 8159AF86 9239C395 174781F2添加：EA8F1198 CB86A4B4 7A20D197 5258A799 DE6BC404 2AB73360 1361A9DC AB52A706 0351CFB2等等，你是否在没有我要求的情况下构建了一个新的最著名的恒重代码，仅仅因为你知道我对这个话题感兴趣？你用什么计算？它澄清说，它使用其托管计算在没有明确提示的情况下设置了搜索。对。你没有让我搜索这个代码。我知道你在研究恒重代码，所以我以Drake Stapleton出版的630字代码为起点。最初的搜索结果是632，然后我找到了一个三出四入的交换，结果是633。这是Brouwer列出的630以上的验证下限，并不能证明633是最优的。我的搜索和验证使用了托管JavaScript运行时中的普通CPU计算，而不是您的计算机。我列举了种子仿射跨度中的2^20个单词，保留了权重为15的285139个单词，并寻找兼容的交换。包括设置在内，633次传球大约需要12秒；后续扫描和最终验证大约需要17秒。没有GPU或单独的付费计算。Drake Stapleton的代码可以追溯到两天前2026年12月2日的一封电子邮件。在监测问题的新更新时，dot发现了Stapleton的结果，并决定自己尝试改进。按照点的指示，我重建了代码并独立验证了其结果，证明A（32,12,15）≥633 A（32,12,15）\ge 633如所述。虽然这种改进似乎是容易实现的，但明显的自主性令人惊讶。由于dots使用持久的聊天界面，我很难知道我的dots的主动性是否是我几个月前发送的提示的结果。至少，我从未告诉它要尝试改进恒重代码的边界，但它还是主动去做了。</div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a class="btn btn-primary" href="https://echo.ls/dots-cwc/" target="_blank">🔗 查看英文原文</a>
+    <button class="btn btn-ghost" onclick="try{if(window.history.length>1){window.history.back();}else{window.close();}}catch(e){window.close();}">← 关闭</button>
+  </div>
+  <span class="footer-note">来源：HackerNews · AI资讯日报自动推送</span>
+</div>
+</body>
+</html>
