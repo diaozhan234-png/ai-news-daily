@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI资讯日报 2026-12-09 · 第3条</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:#f0f2f5;color:#1a1a1a;line-height:1.8;min-height:100vh;display:flex;flex-direction:column;}
+.header{background:linear-gradient(135deg,#0052cc 0%,#1a75ff 100%);color:#fff;padding:22px 32px;}
+.header-inner{max-width:1100px;margin:0 auto;}
+.header h1{font-size:20px;font-weight:700;margin-bottom:8px;}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.badge{background:rgba(255,255,255,.20);border-radius:20px;padding:3px 12px;font-size:12px;white-space:nowrap;}
+.main{flex:1;max-width:1100px;width:100%;margin:24px auto;padding:0 16px 16px;}
+.bilingual-wrapper{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.10);overflow:hidden;min-height:260px;}
+.col{padding:28px;}
+.col.en{background:#f7f9fc;border-right:1px solid #e5eaf0;}
+.lang-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0052cc;background:#e6eeff;border-radius:4px;padding:3px 10px;margin-bottom:14px;}
+.col.zh .lang-tag{color:#c0392b;background:#fdecea;}
+.col-title{font-size:17px;font-weight:700;line-height:1.5;color:#111;margin-bottom:14px;}
+.col-content{font-size:14px;line-height:1.95;color:#444;}
+.footer{max-width:1100px;width:100%;margin:0 auto;padding:14px 16px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;transition:all .15s ease;border:none;}
+.btn-primary{background:#0052cc;color:#fff;}
+.btn-ghost{background:#fff;color:#333;border:1px solid #d0d5dd;}
+.footer-note{font-size:12px;color:#aaa;}
+@media(max-width:640px){.bilingual-wrapper{grid-template-columns:1fr;}.col.en{border-right:none;border-bottom:1px solid #e5eaf0;}.header{padding:16px;}.col{padding:18px 16px;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <h1>🤖 AI资讯日报 · 中英双语对照</h1>
+    <div class="badges">
+      <span class="badge">📅 2026-12-09</span>
+      <span class="badge">第 3 条</span>
+      <span class="badge">📡 HackerNews</span>
+      <span class="badge">🔥 热度 81.2</span>
+    </div>
+  </div>
+</div>
+<div class="main">
+  <div class="bilingual-wrapper">
+    <div class="col en">
+      <div class="lang-tag">📝 English Original</div>
+      <div class="col-title">Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad</div>
+      <div class="col-content">Un cri de cœur chiffré: why restricting LLM usage for cryptography research is bad Large language models are proving to be extraordinarily powerful instruments of scientific and mathematical discovery. Cryptography, and in particular cryptanalysis, is no exception. The events of the past several months have made this abundantly clear: AI-assisted cryptanalytic discoveries have already been deemed sufficiently serious to prompt urgent calls from the US government for migration away from widely deployed cryptography. In the wake of these discoveries, there have been increasingly sweeping proposals to restrict the use of LLMs for cryptographic research. What appears to have begun as internal restrictions at frontier AI laboratories has evolved into a matter of increasing government involvement. The precise scope of these restrictions, and the mechanisms by which they would be enforced, remain unclear. But I am already hearing from colleagues whose attempts to use frontier models for ordinary academic cryptographic research are being rebuffed, in some cases for work that these same models would readily have assisted with only weeks ago. Even as this essay was being written, Anthropic announced sweeping new restrictions on the usage of their LLMs for cryptography. The thesis of this essay is simple: although the safety concerns motivating these restrictions are legitimate, the restrictions now being contemplated could be nothing short of a catastrophe for public cryptographic research. Over the long term, they could allow the National Security Agency to accomplish in one fell swoop what it has sought at various points over the past half-century: the strangulation of independent, and especially academic, research in cryptography. The NSA could win the next Crypto War without firing a shot, all in the name of AI safety. In the remainder of this essay, I'll explain the timeline of recent interactions between governments, the tech industry, AI labs, and academic cryptographers. I'll then explain why these proposed restrictions would be so damaging, suggest some alternate approaches, and end by giving the reader some suggestions on next steps. On December 2, the NSA called for an immediate transition to post-quantum cryptography , citing previously undisclosed discoveries by frontier AI companies affecting deployed cryptographic systems. The same day, the White House, NSA, and CISA issued a joint statement acknowledging the discoveries, and a group of major technology companies endorsed accelerated migration. Within days, the conversation turned from migration to restriction. The Financial Times reported on December 4 that the NSA had asked frontier labs to pause their cryptographic investigations and confine further work to small teams cooperating with the agency. On December 5, OpenAI and Anthropic jointly acknowledged undisclosed weaknesses in deployed cryptography, and announced restrictions on access to their findings, the withholding of their research methods, and additional safeguards on their models. On December 6, Axios reported that these discussions between government and industry had been under way since the summer, and Reuters reported that the NSA is weighing security clearances for sensitive AI-assisted cryptographic research, limits on commercial users' cryptanalytic capabilities, and privileged NSA access to discoveries. The same day, Sam Altman endorsed government authority over sensitive cryptographic research and its dissemination. On December 7, the New York Times identified elliptic-curve cryptography as an area of concern. On December 8, Microsoft president Brad Smith proposed that certain dangerous AI capabilities, explicitly including the ability to break encryption, might be reserved for government institutions and national laboratories ( AP ). He also called for mandatory government testing of advanced models and customer verification requirements for cloud providers. The NSA responded that its collaboration with AI laboratories is meant to protect their research and personnel from foreign espionage, and denied that it seeks to slow technological progress. (They then said that they have a very nice bridge they can sell us for a reasonable price.) In short, what began as a muted buzz of discussion has crescendoed into a deafening roar from frontier labs, major industry players like Brad Smith, and the government. Incredibly, even as this essay was being drafted, Anthropic announced new restrictions on cryptography . The scope of the new restrictions is still unclear, but Anthropic's own announcement concedes that the safeguards, which apply to all customers, "may block some non-violative work, including the design of new cryptography and math research that overlaps with it, like number theory and computational complexity theory." Anthropic's Usage Policy now prohibits "using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on." The new safeguards cover "research aimed at finding new ways to break widely used cryptography, such as attacks on today's standard algorithms, their post-quantum replacements, or the design of secure communication protocols," and they apply to "all customers, including those in the Cyber Verification Program." According to Anthropic, the changes "aren't intended to restrict adding encryption to an app, developing non-cryptographic quantum algorithms, or finding bugs in cryptography code," and are expected to "affect less than 0.006% of sessions on Opus." Anthropic also acknowledges that the safeguards may "flag permitted work by mistake." Anthropic's announcement chills me to the bone. Next I'm going to try to make the case that you should feel the same. Broad restrictions on LLM-assisted cryptographic research would be an unmitigated disaster.</div>
+    </div>
+    <div class="col zh">
+      <div class="lang-tag">📝 中文翻译</div>
+      <div class="col-title">Un-cri de Côur chiffre：限制LLM在密码学研究中的使用是不好的</div>
+      <div class="col-content">Un cri de côur chiffré：为什么限制LLM在密码学研究中的使用是不好的？大型语言模型被证明是科学和数学发现的非常强大的工具。密码学，特别是密码分析，也不例外。过去几个月的事件已经非常清楚地表明了这一点：人工智能辅助的密码分析发现已经被认为足够严重，促使美国政府紧急呼吁从广泛部署的密码学中转移出来。在这些发现之后，越来越多的人提出了限制LLM用于密码研究的全面建议。看似始于前沿人工智能实验室的内部限制，现已演变为政府越来越多的参与。这些限制的确切范围及其执行机制尚不清楚。但我已经收到同事们的来信，他们试图将前沿模型用于普通的学术密码研究，但遭到了拒绝，在某些情况下，这些模型在几周前就很容易帮助他们完成工作。就在写这篇文章的时候，Anthropic宣布了对其LLM用于密码学的全面新限制。本文的论点很简单：尽管引发这些限制的安全问题是合理的，但现在考虑的限制对公共密码研究来说可能是一场灾难。从长远来看，它们可以让国家安全局一举完成它在过去半个世纪里在各个方面所追求的目标：扼杀密码学的独立研究，尤其是学术研究。美国国家安全局可以在不开一枪的情况下赢得下一场加密战争，这一切都是以人工智能安全的名义进行的。在本文的其余部分，我将解释政府、科技行业、人工智能实验室和学术密码学家之间最近互动的时间线。然后，我将解释为什么这些拟议的限制会如此有害，提出一些替代方法，最后给读者一些关于下一步的建议。12月2日，美国国家安全局呼吁立即过渡到后量子密码学，理由是前沿人工智能公司先前未披露的发现影响了部署的加密系统。同一天，白宫、美国国家安全局和CISA发表了一份联合声明，承认这些发现，一些主要科技公司支持加速移民。几天之内，话题从移民转向了限制。英国《金融时报》12月4日报道称，美国国家安全局已要求边境实验室暂停加密调查，并将进一步的工作限制在与该机构合作的小团队中。12月5日，OpenAI和Anthropic共同承认了部署的密码学中未披露的弱点，并宣布限制访问他们的发现，扣留他们的研究方法，并对他们的模型进行额外的保护。12月6日，Axios报道称，政府和行业之间的这些讨论自夏季以来一直在进行中，路透社报道称，美国国家安全局正在权衡敏感的人工智能辅助加密研究的安全许可、对商业用户密码分析能力的限制，以及美国国家安全总局对发现的特权访问。同一天，Sam Altman支持政府对敏感的加密研究及其传播的权威。12月7日，《纽约时报》将椭圆曲线密码学确定为一个值得关注的领域。12月8日，微软总裁布拉德·史密斯提议，某些危险的人工智能能力，明确包括破解加密的能力，可能会留给政府机构和国家实验室（美联社）。他还呼吁政府对先进模型进行强制性测试，并对云提供商提出客户验证要求。美国国家安全局回应称，其与人工智能实验室的合作旨在保护他们的研究和人员免受外国间谍活动的侵害，并否认其试图减缓技术进步。（然后他们说，他们有一座非常漂亮的桥梁，可以以合理的价格卖给我们。）简而言之，最初的讨论声已经逐渐增强，成为前沿实验室、布拉德·史密斯等主要行业参与者和政府的震耳欲聋的咆哮。令人难以置信的是，就在这篇文章起草的时候，Anthropic宣布了对密码学的新限制。新限制的范围尚不清楚，但Anthropic自己的公告承认，适用于所有客户的保障措施“可能会阻止一些非违规工作，包括与之重叠的新密码学和数学研究的设计，如数论和计算复杂性理论。”Anthropics的使用政策现在禁止“使用Claude开发新的或改进的方法来破解广泛使用的密码学，或解决其安全所依赖的数学问题。”新的保障措施涵盖“旨在找到破解广泛使用密码学的新方法的研究，如对当今标准算法的攻击、其后量子替代品或安全通信协议的设计”，它们适用于“所有客户，包括网络验证计划中的客户”。根据Anthropic的说法，这些变化“并不旨在限制向应用程序添加加密、开发非加密量子算法或发现密码中的错误”预计“影响Opus上不到0.006%的会话”。Anthropic还承认，这些保障措施可能“错误地标记了允许的工作”。Anthorpic的公告让我不寒而栗。接下来，我将试图证明你也应该有同样的感受。对LLM辅助加密研究的广泛限制将是一场无法缓解的灾难。</div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a class="btn btn-primary" href="https://web.eecs.umich.edu/~paulgrub/essay.html" target="_blank">🔗 查看英文原文</a>
+    <button class="btn btn-ghost" onclick="try{if(window.history.length>1){window.history.back();}else{window.close();}}catch(e){window.close();}">← 关闭</button>
+  </div>
+  <span class="footer-note">来源：HackerNews · AI资讯日报自动推送</span>
+</div>
+</body>
+</html>
