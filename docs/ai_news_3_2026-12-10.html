@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI资讯日报 2026-12-10 · 第3条</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:#f0f2f5;color:#1a1a1a;line-height:1.8;min-height:100vh;display:flex;flex-direction:column;}
+.header{background:linear-gradient(135deg,#0052cc 0%,#1a75ff 100%);color:#fff;padding:22px 32px;}
+.header-inner{max-width:1100px;margin:0 auto;}
+.header h1{font-size:20px;font-weight:700;margin-bottom:8px;}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.badge{background:rgba(255,255,255,.20);border-radius:20px;padding:3px 12px;font-size:12px;white-space:nowrap;}
+.main{flex:1;max-width:1100px;width:100%;margin:24px auto;padding:0 16px 16px;}
+.bilingual-wrapper{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.10);overflow:hidden;min-height:260px;}
+.col{padding:28px;}
+.col.en{background:#f7f9fc;border-right:1px solid #e5eaf0;}
+.lang-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0052cc;background:#e6eeff;border-radius:4px;padding:3px 10px;margin-bottom:14px;}
+.col.zh .lang-tag{color:#c0392b;background:#fdecea;}
+.col-title{font-size:17px;font-weight:700;line-height:1.5;color:#111;margin-bottom:14px;}
+.col-content{font-size:14px;line-height:1.95;color:#444;}
+.footer{max-width:1100px;width:100%;margin:0 auto;padding:14px 16px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;transition:all .15s ease;border:none;}
+.btn-primary{background:#0052cc;color:#fff;}
+.btn-ghost{background:#fff;color:#333;border:1px solid #d0d5dd;}
+.footer-note{font-size:12px;color:#aaa;}
+@media(max-width:640px){.bilingual-wrapper{grid-template-columns:1fr;}.col.en{border-right:none;border-bottom:1px solid #e5eaf0;}.header{padding:16px;}.col{padding:18px 16px;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <h1>🤖 AI资讯日报 · 中英双语对照</h1>
+    <div class="badges">
+      <span class="badge">📅 2026-12-10</span>
+      <span class="badge">第 3 条</span>
+      <span class="badge">📡 TechCrunch</span>
+      <span class="badge">🔥 热度 86.3</span>
+    </div>
+  </div>
+</div>
+<div class="main">
+  <div class="bilingual-wrapper">
+    <div class="col en">
+      <div class="lang-tag">📝 English Original</div>
+      <div class="col-title">World Mechanics launches with $30 million to peer inside the AI that powers robots</div>
+      <div class="col-content">Understanding what goes on inside a deep learning model remains a challenge. It gets more interesting when the fundamental building blocks of that model aren’t text. As engineers work to put generative AI models in control of robots, they are finding new challenges in verifying that those machines will behave as intended. As the old world of deterministic algorithms gives way to end-to-end neural networks, it’s difficult to be sure that everything is working properly. One approach is simulation. The startup Safeworld, drawing on its founders’ experience with autonomous vehicles, is working to build the safety case for gen AI robots by digitally testing as many edge cases as it can. But that still leaves the possibility that people don’t totally understand what a model is reacting to, and why. Now, World Mechanics, a new research-focused AI company, is launching to solve that problem. Its specialty is interpretability, a kind of research that has largely been limited to large language models. World Mechanics wants to apply it to AI that controls robots and other machines—that is, plumbing the structure of a physical AI model’s neural network to try and understand exactly what it is thinking. The co-founders are Sonia Joseph, a former Meta AI researcher; Constantin Venhoff, who had stints at Meta and Anthropic while working on his PhD, and Ananya Kachru, who formerly worked at the consulting firm Incandesecent. They raised a $30 million “pre-seed” round led by a16z, with participation from Radical Ventures, Laude Ventures, and others. The company, founded this year, is based in San Francisco. World Mechanics is collaborating with companies in fields including security, healthcare and aerospace to develop “white-box tooling with our design partners to debug their models, better interpret their models, and overall verify their models based off internals, as well, to make sure that they’re behaving appropriately,” Joseph told TechCrunch. Most efforts at interpretability are focused on large language models, and often on their written reasoning traces, the step-by-step notes some models produce while working through a problem. Physical AI models are frequently trained on language, but they also require data about the world, whether video, readings from laser sensors, or information about touch and resistance. “We don’t have language for a lot of the physical features we care about,” Joseph said. “Very often, the the information doesn’t make it into the language model in a way that’s that grounds out in a chain of thought or any kind of verbal answer, but the information is still there.” Joseph’s team instead analyzes the structure of the model’s neural network. In one model, she said, her team found that the concept of direction “is represented as a 60-dimensional hypersphere, and there are patterns of MLP neurons in the transformer itself that act almost as a compass.” Put another way, the model appears to organize directions on something like a sphere, but in 60 dimensions rather than the familiar three. (MLP, multilayer perceptron, neurons are small processing units within a transformer.) The essential work here is figuring out how those structures influence the model’s behavior. One company focus is robots used in surgical procedures. Joseph offered an example of a scenario where, in surgical video used to train an AI model, an artery might be temporarily hidden from the camera, which might lead the model to forget the artery is there. “This is something that interpretability becomes very useful to fix because you can see if the model is still representing the artery in latent space,” she told TechCrunch. “For example, there might be an internal representation of the artery and the model’s activations, and that signature remains persistent even when the artery is obscured from the camera.” Justine Moore, an a16z partner who led the firm’s investment in World Mechanics, said she was motivated in part by the challenges faced by robotics companies in its portfolio. “People are able to do things we were never able to do in the robotics field before, but that doesn’t necessarily mean that robots or any sort of physical AI systems are ready to deploy in the broader world,” she told TechCrunch. “Something working in a demo is very different from being able to say, ‘I have the trust that I can put this thing out in the world in a bunch of different scenarios where I can’t predict exactly what’s going to happen and it’s going to make the right decisions.’” World Mechanics is working with (undisclosed) “flashy San Francisco robotics companies,” Joseph said, but the team is also getting plenty of interest from “random [companies in] manufacturing, aerospace, energy plants, that have much lower AI literacy but are deeply, deeply interested in how to integrate these technologies safely into their systems … You obviously don’t want your systems hallucinating, as that’s [potentially] $100,000s of liability in physical damage.”</div>
+    </div>
+    <div class="col zh">
+      <div class="lang-tag">📝 中文翻译</div>
+      <div class="col-title">World Mechanics斥资3000万美元启动，旨在深入探索为机器人提供动力的人工智能</div>
+      <div class="col-content">理解深度学习模型内部发生的事情仍然是一个挑战。当该模型的基本构建块不是文本时，它会变得更加有趣。随着工程师们努力将生成性人工智能模型用于控制机器人，他们在验证这些机器是否会按预期运行方面遇到了新的挑战。随着确定性算法的旧世界让位于端到端神经网络，很难确保一切正常工作。一种方法是模拟。初创公司Safeworld利用其创始人在自动驾驶汽车方面的经验，正在努力通过数字测试尽可能多的边缘案例来为人工智能机器人构建安全案例。但这仍然留下了一种可能性，即人们不完全理解模型的反应是什么，以及为什么。现在，一家新的以研究为重点的人工智能公司World Mechanics正在着手解决这个问题。它的特点是可解释性，这是一种在很大程度上仅限于大型语言模型的研究。World Mechanics希望将其应用于控制机器人和其他机器的人工智能——也就是说，对物理人工智能模型的神经网络结构进行管道连接，以尝试准确理解它在想什么。联合创始人是前Meta AI研究员索尼娅·约瑟夫；Constantin Venhoff在攻读博士学位期间曾在Meta和Anthropic工作，Ananya Kachru曾在咨询公司Incandecent工作。他们筹集了由a16z领投的3000万美元“种子前”融资，Radical Ventures、Laude Ventures和其他公司也参与其中。这家公司成立于今年，总部设在旧金山。Joseph告诉TechCrunch，World Mechanics正在与安全、医疗保健和航空航天等领域的公司合作，开发“白盒工具，与我们的设计合作伙伴一起调试他们的模型，更好地解释他们的模型并基于内部对其模型进行全面验证，以确保它们的行为是适当的”。大多数关于可解释性的努力都集中在大型语言模型上，而且通常集中在它们的书面推理痕迹上，即一些模型在解决问题时产生的逐步说明。物理人工智能模型经常接受语言训练，但它们也需要关于世界的数据，无论是视频、激光传感器的读数，还是关于触摸和电阻的信息。约瑟夫说：“我们没有语言来表达我们关心的许多身体特征。”。“很多时候，信息不会以一种思维链或任何形式的口头回答的方式进入语言模型，但信息仍然存在。”Joseph的团队转而分析了模型神经网络的结构。她说，在一个模型中，她的团队发现方向的概念“被表示为一个60维的超球体，变压器本身有MLP神经元的模式，几乎起到指南针的作用。”换句话说，该模型似乎在一个球体上组织方向，但在60维而不是熟悉的三维。（MLP，多层感知器，神经元是变压器内的小型处理单元。）这里的基本工作是弄清楚这些结构如何影响模型的行为。一家公司专注于外科手术中使用的机器人。Joseph提供了一个场景的例子，在用于训练AI模型的手术视频中，动脉可能会暂时隐藏在摄像头之外，这可能会导致模型忘记动脉的存在。她告诉TechCrunch：“这是一个可解释性变得非常有用的问题，因为你可以看到模型是否仍然代表潜在空间中的动脉。”。“例如，动脉和模型的激活可能有一个内部表示，即使动脉被相机遮挡，这种特征仍然存在。”领导该公司对《世界机械》投资的a16z合伙人贾斯汀·摩尔表示，她之所以这样做，部分原因是其投资组合中的机器人公司面临的挑战。她告诉TechCrunch：“人们能够做我们以前在机器人领域从未做过的事情，但这并不一定意味着机器人或任何类型的物理人工智能系统已经准备好在更广阔的世界中部署。”。约瑟夫说：“演示中的工作与说‘我相信我可以在一系列不同的场景中把这件事放在世界上，在这些场景中，我无法准确预测会发生什么，它会做出正确的决定。’”“世界机械师正在与（未公开的）“华而不实的旧金山机器人公司”合作，但该团队也从“制造业、航空航天、能源厂的随机（公司）那里获得了大量兴趣，这些公司的人工智能素养要低得多，但对如何将这些技术安全地集成到他们的系统中非常感兴趣……你显然不希望你的系统产生幻觉，因为这可能会给你的系统带来10万美元的责任。”物理损害。”</div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a class="btn btn-primary" href="https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/" target="_blank">🔗 查看英文原文</a>
+    <button class="btn btn-ghost" onclick="try{if(window.history.length>1){window.history.back();}else{window.close();}}catch(e){window.close();}">← 关闭</button>
+  </div>
+  <span class="footer-note">来源：TechCrunch · AI资讯日报自动推送</span>
+</div>
+</body>
+</html>
