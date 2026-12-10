@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI资讯日报 2026-12-10 · 第4条</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:#f0f2f5;color:#1a1a1a;line-height:1.8;min-height:100vh;display:flex;flex-direction:column;}
+.header{background:linear-gradient(135deg,#0052cc 0%,#1a75ff 100%);color:#fff;padding:22px 32px;}
+.header-inner{max-width:1100px;margin:0 auto;}
+.header h1{font-size:20px;font-weight:700;margin-bottom:8px;}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.badge{background:rgba(255,255,255,.20);border-radius:20px;padding:3px 12px;font-size:12px;white-space:nowrap;}
+.main{flex:1;max-width:1100px;width:100%;margin:24px auto;padding:0 16px 16px;}
+.bilingual-wrapper{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.10);overflow:hidden;min-height:260px;}
+.col{padding:28px;}
+.col.en{background:#f7f9fc;border-right:1px solid #e5eaf0;}
+.lang-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0052cc;background:#e6eeff;border-radius:4px;padding:3px 10px;margin-bottom:14px;}
+.col.zh .lang-tag{color:#c0392b;background:#fdecea;}
+.col-title{font-size:17px;font-weight:700;line-height:1.5;color:#111;margin-bottom:14px;}
+.col-content{font-size:14px;line-height:1.95;color:#444;}
+.footer{max-width:1100px;width:100%;margin:0 auto;padding:14px 16px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;transition:all .15s ease;border:none;}
+.btn-primary{background:#0052cc;color:#fff;}
+.btn-ghost{background:#fff;color:#333;border:1px solid #d0d5dd;}
+.footer-note{font-size:12px;color:#aaa;}
+@media(max-width:640px){.bilingual-wrapper{grid-template-columns:1fr;}.col.en{border-right:none;border-bottom:1px solid #e5eaf0;}.header{padding:16px;}.col{padding:18px 16px;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <h1>🤖 AI资讯日报 · 中英双语对照</h1>
+    <div class="badges">
+      <span class="badge">📅 2026-12-10</span>
+      <span class="badge">第 4 条</span>
+      <span class="badge">📡 HackerNews</span>
+      <span class="badge">🔥 热度 83.7</span>
+    </div>
+  </div>
+</div>
+<div class="main">
+  <div class="bilingual-wrapper">
+    <div class="col en">
+      <div class="lang-tag">📝 English Original</div>
+      <div class="col-title">Theta – A foundation model trained on neural network weights directly</div>
+      <div class="col-content">94% of the time, a model's closest neighbor in Theta's latent space is from the same domain (text, vision, audio, …), over all 50,000 training models Compress a ResNet-50 2×, decode it, refine it. 67.4% ImageNet top-1 after only 10 latent-space refinement steps (original 76.3%) Train a CNN by moving through Theta's latent space. 2.8× fewer steps to 66% test accuracy than Adam on the weights Strong AI models have always needed long and expensive pretraining, post-training, or fine-tuning. What if we could simply generate the weights of a neural network model? Recent work on Weight Space Programming showed that a frontier LLM, GPT-6 Astra, can do exactly that. Astra edited, evaluated, and reasoned about neural networks directly in weight space. It identified which game an RL policy was trained on from its raw weights, repaired a broken car-driving policy by changing 3.5% of its weights, and synthesized MinAtar game-playing policies from scratch. Remarkable, and to some readers almost unbelievable. But an LLM agent reads weights as text, at about two tokens per weight: repairing the 172k-weight car policy took 355k input tokens in a single turn, and one editing session on a 0.8B-parameter language model accumulated 1.5 million tokens . Reading every weight of even a small language model would take hundreds of millions to billions of tokens of a frontier model, far more than ordinary fine-tuning costs. LLM tooling like Python can help to reduce the token budget, but what about specialized weight-space tools for this? Rather than using a general LLM with off-the-shelf tools, a model designed to treat weights as a data modality could change how neural networks are trained, adapted, or even used at inference. The research community has been converging on this idea for years , but no such model existed at scale. Until now. We introduce Theta, the first foundation model of neural networks. Theta is a 3B-parameter model trained on 50,000 open-weight models, curated from more than 3.2 million models on Hugging Face. It compresses arbitrary models into a compact latent space in which you can read and optimize , as well as potentially edit and generate , neural networks. Theta builds on several years of research in Weight Space Learning , the study of what can be learned from neural network weights and how. Milestones include predicting a network's accuracy from its weights , generating weights with hypernetworks and generative models , symmetry-aware architectures for weights , datasets of model zoos , scaling weight autoencoders to larger and more diverse models , learning from models in the wild, such as HuggingSANE , aligning weights with the data they were trained on , and recently, diffusion over humanoid robot policies , and many more. The field is now working toward shared benchmarks , and toward charting the millions of public models as one connected atlas . Theta's most direct predecessors are SANE and a follow-up backbone trained on models collected from public hubs instead of lab-made zoos . Falk et al. showed that a weight encoder can learn from the messy, heterogeneous models of Hugging Face, an important stepping stone for Theta. It used about 2,000 vision models and a deterministic autoencoder. Theta takes the idea to large-scale pretraining on 50,000 models from every domain and to 3B parameters, and adds a variational latent space and text conditioning. We are releasing Theta on 🤗 Hugging Face , with code examples on GitHub , so that everyone can build on top of it and explore new ideas using it. Our core idea follows the success of pretrained language models such as GPT . That success came from scaling the training data and the model , together with research advances that made the scaling work: the Transformer , memory-efficient attention , and improved optimizers . Scaling at this level is only possible with unsupervised or self-supervised learning , where no labels need to be collected. Language models get there with next-token prediction. Theta is instead trained to reconstruct model weights from a compressed latent embedding, similar to how masked and variational autoencoders learn from images . Language models split text into tokens from a vocabulary of frequent character groups. Vision transformers split images into patches . We tokenize weights by slicing every weight matrix into tokens of 256 weights, row by row, that is neuron by neuron , so that each neuron's incoming weights stay together. A wide matrix gets several tokens per row, and a row that does not fill its last token is zero-padded. One-dimensional parameters, such as LayerNorm weights, are treated like a single row split into 256-weight tokens. Each token also records its position, [row, column] , within its tensor; the layer information is encoded separately using LAPE, our novel language-augmented positional embedding ( Section 2.3 ). Every model thus becomes an N × 256 matrix, where N is the sequence length.</div>
+    </div>
+    <div class="col zh">
+      <div class="lang-tag">📝 中文翻译</div>
+      <div class="col-title">Theta——一个直接基于神经网络权重训练的基础模型</div>
+      <div class="col-content">94%的情况下，模型在Theta潜在空间中的最近邻居来自同一域（文本、视觉、音频等），在所有50000个训练模型中，压缩ResNet-50 2×，解码，细化。67.4%的ImageNet top-1仅在10个潜在空间细化步骤后（原76.3%）通过移动Theta的潜在空间来训练CNN。在权重上，达到66%测试准确率的步骤比Adam少2.8倍。强人工智能模型总是需要漫长而昂贵的预训练、后训练或微调。如果我们能简单地生成神经网络模型的权重呢？最近关于权重空间编程的研究表明，前沿LLM GPT-6 Astra可以做到这一点。Astra直接在权重空间中编辑、评估和推理神经网络。它根据原始权重确定了RL策略训练的游戏，通过改变3.5%的权重修复了一个损坏的汽车驾驶策略，并从头开始合成了MinAtar游戏策略。令人惊叹，对一些读者来说几乎难以置信。但是LLM代理将权重读取为文本，每个权重大约有两个令牌：修复172k重量的汽车策略一次需要355k个输入令牌，在0.8B参数语言模型上的一次编辑会话累积了150万个令牌。即使是一个小的语言模型，读取每个权重也需要数亿到数十亿个前沿模型的令牌，远远超过了普通的微调成本。像Python这样的LLM工具可以帮助减少代币预算，但专门的权重空间工具呢？与使用现成工具的通用LLM不同，一个将权重视为数据模态的模型可以改变神经网络的训练、适应甚至用于推理的方式。多年来，研究界一直在这一想法上趋同，但还没有大规模的模型。直到现在。我们介绍了Theta，这是神经网络的第一个基础模型。Theta是一个3B参数模型，在50000个开放重量模型上训练，从Hugging Face上的320多万个模型中筛选出来。它将任意模型压缩到一个紧凑的潜在空间中，您可以在其中读取和优化神经网络，并可能编辑和生成神经网络。Theta建立在多年来对权重空间学习的研究基础上，该研究探讨了可以从神经网络权重中学习什么以及如何学习。里程碑包括根据权重预测网络的准确性，使用超网络和生成模型生成权重，权重的对称感知架构，模型动物园的数据集，将权重自动编码器扩展到更大、更多样化的模型，从HuggingSANE等野生模型中学习，将权重与它们训练的数据对齐，以及最近在人形机器人策略上的传播等等。该领域目前正在努力实现共享基准，并将数百万个公共模型绘制成一个连接的图谱。Theta最直接的前身是SANE和一个后续骨干，他们接受的是从公共中心收集的模型，而不是实验室制造的动物园。Falk等人表明，权重编码器可以从Hugging Face的混乱、异构模型中学习，Hugging Face是Theta的重要垫脚石。它使用了大约2000个视觉模型和一个确定性自动编码器。Theta将这一想法应用于对来自每个领域的50000个模型和3B参数进行大规模预训练，并添加了变分潜在空间和文本条件。我们正在释放Theta🤗 Hugging Face，在GitHub上提供代码示例，以便每个人都可以在此基础上构建并使用它探索新想法。我们的核心思想遵循GPT等预训练语言模型的成功。这一成功来自扩展训练数据和模型，以及使扩展工作的研究进展：Transformer、内存高效注意力和改进的优化器。只有在无监督或自监督学习的情况下，才有可能在这个级别上进行扩展，因为不需要收集标签。语言模型通过下一个令牌预测到达那里。Theta被训练为从压缩的潜在嵌入中重建模型权重，类似于掩码和变分自编码器从图像中学习的方式。语言模型将文本从频繁字符组的词汇表中分割成标记。视觉转换器将图像分割成补丁。我们通过将每个权重矩阵逐行切片为256个权重的标记来标记权重，即逐个神经元，这样每个神经元的传入权重就保持在一起。宽矩阵每行有几个标记，没有填充最后一个标记的行是零填充的。一维参数（如LayerNorm权重）被视为一行，拆分为256个权重标记。每个标记还记录了它在张量中的位置[row，column]；使用LAPE（我们的新语言增强位置嵌入）对层信息进行单独编码（第2.3节）。因此，每个模型都变成了一个N×256的矩阵，其中N是序列长度。</div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a class="btn btn-primary" href="https://weightspacelabs.ai/theta/" target="_blank">🔗 查看英文原文</a>
+    <button class="btn btn-ghost" onclick="try{if(window.history.length>1){window.history.back();}else{window.close();}}catch(e){window.close();}">← 关闭</button>
+  </div>
+  <span class="footer-note">来源：HackerNews · AI资讯日报自动推送</span>
+</div>
+</body>
+</html>
