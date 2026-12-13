@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI资讯日报 2026-12-13 · 第2条</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:#f0f2f5;color:#1a1a1a;line-height:1.8;min-height:100vh;display:flex;flex-direction:column;}
+.header{background:linear-gradient(135deg,#0052cc 0%,#1a75ff 100%);color:#fff;padding:22px 32px;}
+.header-inner{max-width:1100px;margin:0 auto;}
+.header h1{font-size:20px;font-weight:700;margin-bottom:8px;}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.badge{background:rgba(255,255,255,.20);border-radius:20px;padding:3px 12px;font-size:12px;white-space:nowrap;}
+.main{flex:1;max-width:1100px;width:100%;margin:24px auto;padding:0 16px 16px;}
+.bilingual-wrapper{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.10);overflow:hidden;min-height:260px;}
+.col{padding:28px;}
+.col.en{background:#f7f9fc;border-right:1px solid #e5eaf0;}
+.lang-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0052cc;background:#e6eeff;border-radius:4px;padding:3px 10px;margin-bottom:14px;}
+.col.zh .lang-tag{color:#c0392b;background:#fdecea;}
+.col-title{font-size:17px;font-weight:700;line-height:1.5;color:#111;margin-bottom:14px;}
+.col-content{font-size:14px;line-height:1.95;color:#444;}
+.footer{max-width:1100px;width:100%;margin:0 auto;padding:14px 16px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;transition:all .15s ease;border:none;}
+.btn-primary{background:#0052cc;color:#fff;}
+.btn-ghost{background:#fff;color:#333;border:1px solid #d0d5dd;}
+.footer-note{font-size:12px;color:#aaa;}
+@media(max-width:640px){.bilingual-wrapper{grid-template-columns:1fr;}.col.en{border-right:none;border-bottom:1px solid #e5eaf0;}.header{padding:16px;}.col{padding:18px 16px;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <h1>🤖 AI资讯日报 · 中英双语对照</h1>
+    <div class="badges">
+      <span class="badge">📅 2026-12-13</span>
+      <span class="badge">第 2 条</span>
+      <span class="badge">📡 HackerNews</span>
+      <span class="badge">🔥 热度 84.0</span>
+    </div>
+  </div>
+</div>
+<div class="main">
+  <div class="bilingual-wrapper">
+    <div class="col en">
+      <div class="lang-tag">📝 English Original</div>
+      <div class="col-title">OpenAI's proof of the Extended Riemann Hypothesis passes lean checks</div>
+      <div class="col-content">openai/math family 384: ERH for Dedekind zeta functions, RH, GRH for primitive Dirichlet characters, Hecke and Artin L-functions Source: openai/math at commit 0a7d702ba75d , Lean v4.34.1, Mathlib d13f23b7 . The solution modules for these challenges and everything they import from the repository come to 1,081 modules and 199,784 lines of Lean , on top of Mathlib and nothing else. Scope document docs/384.md . The checks ran on a 192-core AWS machine (AMD EPYC 9R45). Every step that runs code from the proof runs in a sandbox without network access. We run every checker on every challenge, whatever OpenAI’s own Comparator configuration enables, and report each result. The statements checked are those in OpenAI’s challenge files; whether they say what the papers claim is a separate question, not settled by these checks. Current state: all pass . Timeline of the run ; machine and versions ; hashes of our scripts and tools . The per-module replays below cover 2,008 modules: the 1,081 modules of this proof and 927 further modules of the abc proof, which was built in the same directory on the same machine. Challenge file ComparatorChallenges/ExtendedRiemannHypothesis.lean (statements, by OpenAI); solution module OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures , which with its imports from the repository is 1,081 modules and 199,784 lines. The statements, as written in the challenge file (they use the definitions made earlier in that file; full file as checked ): OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis OAI.NumberTheory.GRH.generalized_riemann_hypothesis OAI.NumberTheory.ERH.extended_riemann_hypothesis Challenge file ComparatorChallenges/HeckeArtin.lean (statements, by OpenAI); solution module OAI.NumberTheory.ExtendedRiemannHypothesis.Main , which with its imports from the repository is 1,080 modules and 199,518 lines. The statements, as written in the challenge file (they use the definitions made earlier in that file; full file as checked ): OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction Page generated at 21:00 UTC on 12 December 2026.</div>
+    </div>
+    <div class="col zh">
+      <div class="lang-tag">📝 中文翻译</div>
+      <div class="col-title">OpenAI对扩展黎曼假设的证明通过了精益检验</div>
+      <div class="col-content">openai/math家族384：用于Dedekind-zeta函数的ERH、用于原始Dirichlet字符的RH、GRH、Hecke和Artin L函数来源：openai/math-old at commit 0a702ba75d，Lean v4.34.1，Mathlib d13f23b7。这些挑战的解决方案模块以及它们从存储库中导入的所有内容都来自1081个模块和199784行精益，仅基于Mathlib。范围文件/384.md。这些检查在192核AWS机器（AMD EPYC 9R45）上运行。从证明中运行代码的每一步都在没有网络访问的沙箱中运行。无论OpenAI自己的Comparator配置启用了什么，我们都会在每个挑战中运行每个检查器，并报告每个结果。检查的语句是OpenAI挑战文件中的语句；他们是否说了报纸声称的内容是一个单独的问题，不能通过这些检查来解决。当前状态：全部通过。跑步时间表；机器和版本；我们的脚本和工具的哈希值。以下每个模块的回放涵盖了2008个模块：此证明的1081个模块和abc证明的927个其他模块，abc证明构建在同一台机器的同一目录中。挑战文件ComparatorChallenges/ExtendedRiemann Hypothesis.lean（OpenAI的声明）；解决方案模块OAI。数论。扩展的李曼假说。FormalConvejectures，它从存储库中导入了1081个模块和199784行。在质询文件中编写的语句（它们使用该文件中前面的定义；选中的是完整文件）：OAI。数论。扩展的李曼假说。李曼假说OAI。数论。GRH.推广了雷曼的OAI假设。数论。ERH.extended_riemann_hypothesis挑战文件比较器挑战/HeckeArtin.lean（OpenAI的声明）；解决方案模块OAI。数论。扩展的李曼假说。Main，它从存储库中导入了1080个模块和199518行。在质询文件中编写的语句（它们使用该文件中前面的定义；选中的是完整文件）：OAI。数论。扩展的雷曼假设存在_检查功能OAI。数论。2026年12月12日21:00 UTC生成的ExtendedRiemann Hypothesis.exits_artinLFunction页面。</div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a class="btn btn-primary" href="https://math.mit.edu/~drew/erh/" target="_blank">🔗 查看英文原文</a>
+    <button class="btn btn-ghost" onclick="try{if(window.history.length>1){window.history.back();}else{window.close();}}catch(e){window.close();}">← 关闭</button>
+  </div>
+  <span class="footer-note">来源：HackerNews · AI资讯日报自动推送</span>
+</div>
+</body>
+</html>
