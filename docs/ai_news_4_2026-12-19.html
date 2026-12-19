@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI资讯日报 2026-12-19 · 第4条</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:#f0f2f5;color:#1a1a1a;line-height:1.8;min-height:100vh;display:flex;flex-direction:column;}
+.header{background:linear-gradient(135deg,#0052cc 0%,#1a75ff 100%);color:#fff;padding:22px 32px;}
+.header-inner{max-width:1100px;margin:0 auto;}
+.header h1{font-size:20px;font-weight:700;margin-bottom:8px;}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.badge{background:rgba(255,255,255,.20);border-radius:20px;padding:3px 12px;font-size:12px;white-space:nowrap;}
+.main{flex:1;max-width:1100px;width:100%;margin:24px auto;padding:0 16px 16px;}
+.bilingual-wrapper{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.10);overflow:hidden;min-height:260px;}
+.col{padding:28px;}
+.col.en{background:#f7f9fc;border-right:1px solid #e5eaf0;}
+.lang-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0052cc;background:#e6eeff;border-radius:4px;padding:3px 10px;margin-bottom:14px;}
+.col.zh .lang-tag{color:#c0392b;background:#fdecea;}
+.col-title{font-size:17px;font-weight:700;line-height:1.5;color:#111;margin-bottom:14px;}
+.col-content{font-size:14px;line-height:1.95;color:#444;}
+.footer{max-width:1100px;width:100%;margin:0 auto;padding:14px 16px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;transition:all .15s ease;border:none;}
+.btn-primary{background:#0052cc;color:#fff;}
+.btn-ghost{background:#fff;color:#333;border:1px solid #d0d5dd;}
+.footer-note{font-size:12px;color:#aaa;}
+@media(max-width:640px){.bilingual-wrapper{grid-template-columns:1fr;}.col.en{border-right:none;border-bottom:1px solid #e5eaf0;}.header{padding:16px;}.col{padding:18px 16px;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <h1>🤖 AI资讯日报 · 中英双语对照</h1>
+    <div class="badges">
+      <span class="badge">📅 2026-12-19</span>
+      <span class="badge">第 4 条</span>
+      <span class="badge">📡 HackerNews</span>
+      <span class="badge">🔥 热度 81.2</span>
+    </div>
+  </div>
+</div>
+<div class="main">
+  <div class="bilingual-wrapper">
+    <div class="col en">
+      <div class="lang-tag">📝 English Original</div>
+      <div class="col-title">Three bugs in Anthropic's verified Rattle parser</div>
+      <div class="col-content">I found three bugs in the syntax of Rattle , a new Rust-like language from Anthropic whose parser is formally verified. Anthropic released it yesterday as a research preview, together with AnTT, the proof assistant its contracts and proofs are written in. Here is one of the bugs. Rattle rejects this file. Replace 'a' with 1 and it accepts it. How can a verified parser have bugs? There is an old joke about mathematicians hunting lions. How do you catch a lion? One of the methods in A Contribution to the Mathematical Theory of Big Game Hunting goes roughly like this: build a small cage, step inside it, and define the rest of the world to be the inside of the cage. Now the lion is in the cage, and you're outside. Rattle's correctness proof works a bit like that. Its parser is proved to agree with its specification, a grammar written as an executable program. The proof checks, and the parser appears to do exactly what the specification says. The specification just says something slightly different from what its authors probably meant. So are these bugs? You can argue either way. By definition the parser is correct, and the programs it rejects are, formally, not Rattle. But I don't think anyone meant for a hint before a char literal to break a match, or for a supertrait named spec to break a trait declaration. The programs are rejected by accident of how the specification is written, not by design. That's what I'd call a bug. All three come with a control, a program that differs in a few tokens and is accepted. The same hint before a char literal and before a number. A hint is an attribute like #[allow(...)] that says nothing about what the program means. Rattle allows hints before match arms, parameters and statements, and drops them. It checks every token of a hint for strays, and that check also looks at the token right after the closing ] . When that token is a string, char or byte literal, the hint is refused and the file fails. A trait named spec as the last bound, and with another bound after it. The words always , canceled , panics_only_if , spec and total_if start contract clauses but are ordinary names elsewhere. After a list of bounds, the parser stops at such a word followed by { , so that -> impl Tr always {..} works. It does that even after a trait's bounds, where no clause can stand. A target clause after an impl Copy return type, compared with ensures in the same place and with no bounds before it. Two different things start with for in Rattle. One is a higher-ranked bound, for<'a> Fn(&'a u8) , and the other is a clause that states a contract for one target, for "x86-64-v3" { .. } . After a list of bounds, the parser takes any for as the start of another bound, so the target clause is read as one and the file fails. Checking for the < that follows a bound's for would have been enough. Formal verification proves that a parser does what its specification says. It can't prove that the specification says what its authors meant. Rattle's proofs hold, and still a hint before a char literal breaks a match, and a supertrait named spec breaks a trait declaration. I'm working on specification derived compiler development. I've found similar bugs in other projects before, like in Dart's parser and in the SQLite parser of drift . If you're working on a language and want a second pair of eyes on its syntax, its grammar, parser or specification, I'm available for consulting, with tooling I've spent years building for exactly this kind of work. And if you just want to talk about grammars, or your project can't pay for consulting, feel free to reach out anyway.</div>
+    </div>
+    <div class="col zh">
+      <div class="lang-tag">📝 中文翻译</div>
+      <div class="col-title">Anthropic验证的Rattle解析器中的三个错误</div>
+      <div class="col-content">我在Rattle的语法中发现了三个错误，Rattle是Anthropic的一种新的类Rust语言，其解析器经过正式验证。Anthropic昨天发布了它作为研究预览，与AnTT一起，AnTT是合同和证明的证明助手。这是一个错误。Rattle拒绝此文件。将“a”替换为1，它就会接受它。经过验证的解析器怎么会有错误呢？有一个关于数学家猎杀狮子的老笑话。你怎么抓狮子？《对大型狩猎数学理论的贡献》中的一种方法大致如下：建造一个小笼子，踏入其中，并将世界其他地方定义为笼子的内部。现在狮子在笼子里，你在外面。Rattle的正确性证明有点像这样。它的解析器被证明符合其规范，这是一种作为可执行程序编写的语法。证明检查后，解析器似乎完全按照规范所说的去做。该规范只是说了一些与其作者可能意思略有不同的东西。这些是虫子吗？你可以两种方式争论。根据定义，解析器是正确的，它拒绝的程序在形式上不是Rattle。但我不认为任何人的意思是在char文字之前有一个提示来打破匹配，或者一个名为spec的超特性来打破特性声明。这些程序被拒绝是由于规范编写方式的意外，而不是设计。这就是我所说的bug。这三个都有一个控件，一个在几个令牌上不同并被接受的程序。在char文字和数字之前有相同的提示。提示是一个类似#[allow（…）]的属性，它对程序的含义没有任何说明。Rattle允许在匹配武器、参数和语句之前给出提示，并删除它们。它检查提示的每个标记是否有偏差，并且该检查也会在收盘后立即查看标记]。当该标记是字符串、字符或字节文字时，提示将被拒绝，文件将失败。一个名为spec的特性作为最后一个绑定，后面还有另一个绑定。单词always、canceled、panics-only_if、spec和total_if开始合同条款，但在其他地方是普通名称。在一系列边界之后，解析器在这样一个单词后面加上{时停止，这样->impl-Tr总是{..}有效。即使在特征的界限之后，也会这样做，因为没有子句可以成立。impl Copy返回类型后的目标子句，与确保在同一位置且在其前没有边界进行比较。Rattle中有两个不同的东西以for开头。一个是排名较高的界限，适用于<'a>Fn（&'a u8），另一个是一个条款，规定了一个目标的合同，适用于“x86-64-v3”{..}。在一个边界列表之后，解析器将任何for作为另一个绑定的开始，因此目标子句被读取为1，文件失败。检查绑定后的<就足够了。形式验证证明解析器按照其规范所说的去做。它无法证明规范说明了作者的意思。Rattle的证明成立，在char字面量破坏匹配之前仍然有一个提示，一个名为spec的超trait破坏了trait声明。我正在从事基于规范的编译器开发。我以前在其他项目中也发现过类似的错误，比如Dart的解析器和漂流的SQLite解析器。如果你正在研究一门语言，并希望对它的语法、语法、解析器或规范有第二双眼睛，我可以提供咨询，使用我花了数年时间为这类工作构建的工具。如果你只是想谈谈语法，或者你的项目无法支付咨询费用，无论如何都可以随时联系。</div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a class="btn btn-primary" href="https://modulovalue.com/blog/bugs-in-a-verified-parser/" target="_blank">🔗 查看英文原文</a>
+    <button class="btn btn-ghost" onclick="try{if(window.history.length>1){window.history.back();}else{window.close();}}catch(e){window.close();}">← 关闭</button>
+  </div>
+  <span class="footer-note">来源：HackerNews · AI资讯日报自动推送</span>
+</div>
+</body>
+</html>
