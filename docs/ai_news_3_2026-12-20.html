@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI资讯日报 2026-12-20 · 第3条</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:#f0f2f5;color:#1a1a1a;line-height:1.8;min-height:100vh;display:flex;flex-direction:column;}
+.header{background:linear-gradient(135deg,#0052cc 0%,#1a75ff 100%);color:#fff;padding:22px 32px;}
+.header-inner{max-width:1100px;margin:0 auto;}
+.header h1{font-size:20px;font-weight:700;margin-bottom:8px;}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.badge{background:rgba(255,255,255,.20);border-radius:20px;padding:3px 12px;font-size:12px;white-space:nowrap;}
+.main{flex:1;max-width:1100px;width:100%;margin:24px auto;padding:0 16px 16px;}
+.bilingual-wrapper{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.10);overflow:hidden;min-height:260px;}
+.col{padding:28px;}
+.col.en{background:#f7f9fc;border-right:1px solid #e5eaf0;}
+.lang-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0052cc;background:#e6eeff;border-radius:4px;padding:3px 10px;margin-bottom:14px;}
+.col.zh .lang-tag{color:#c0392b;background:#fdecea;}
+.col-title{font-size:17px;font-weight:700;line-height:1.5;color:#111;margin-bottom:14px;}
+.col-content{font-size:14px;line-height:1.95;color:#444;}
+.footer{max-width:1100px;width:100%;margin:0 auto;padding:14px 16px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;transition:all .15s ease;border:none;}
+.btn-primary{background:#0052cc;color:#fff;}
+.btn-ghost{background:#fff;color:#333;border:1px solid #d0d5dd;}
+.footer-note{font-size:12px;color:#aaa;}
+@media(max-width:640px){.bilingual-wrapper{grid-template-columns:1fr;}.col.en{border-right:none;border-bottom:1px solid #e5eaf0;}.header{padding:16px;}.col{padding:18px 16px;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <h1>🤖 AI资讯日报 · 中英双语对照</h1>
+    <div class="badges">
+      <span class="badge">📅 2026-12-20</span>
+      <span class="badge">第 3 条</span>
+      <span class="badge">📡 HackerNews</span>
+      <span class="badge">🔥 热度 79.1</span>
+    </div>
+  </div>
+</div>
+<div class="main">
+  <div class="bilingual-wrapper">
+    <div class="col en">
+      <div class="lang-tag">📝 English Original</div>
+      <div class="col-title">Don't pay Claude API rates</div>
+      <div class="col-content">If you’re paying Claude’s API rates, are you sure they aren’t fleecing you? Maybe you’re building an application that uses Anthropic’s models for intelligence. Maybe you use Opus 5.5 in Pi. Maybe, like me, you’re developing a little benchmark and you just want to see how Anthropic’s models stack up. I think they might be fleecing you. Anthropic’s API proved so expensive, and yielded such non-competitive results for the price, that I dropped Claude from my analysis altogether. Maybe you’re spending your employer’s money and you’re indifferent; I’m spending my own. Yikes! All model-picking advice is squidgy and subject to change. Labs release new models all the time, and pricing changes as a matter of commercial strategy. Maybe these APIs will be cheap tomorrow, or Dario will start letting you use your Claude subscription with other harnesses. 1 My goal is to foreground the cost-intelligence frontier, shifty as it is. Benchmarks are also a notoriously sloppy way of discussing model capabilities. Sometimes they’re cheatable. Sometimes they’re full of unreviewed garbage. Either they’re open (i.e. saturated) or closed (i.e. inscrutable). Most of the people I’ve worked with read benchmarks, but still take them with a grain of salt — rather than follow the marketing, we follow the market. Choosing a model for a task is some mix of hype, anecdote, homegrown experimentation, and personal taste. 2 Who am I to issue blanket injunctions, then? When you venture out to the cost-intelligence frontier, this choice isn’t very complicated. At fixed capability, the difference in cost per task is so extreme it presents a category error: Anthropic’s API isn’t priced to be a platform. Artificial Analysis publishes an Intelligence Index aggregated from an enormous number of narrower task-focused benchmarks. If you want to quibble with my choice of meta-benchmark, quibble with this footnote. 3 What does the Intelligence Index say about Anthropic’s API pricing? It publishes standard benchmark style scatter plots: costs to run the full evaluation panel on the x-axis, Index scores on the y-axis. Anthropic’s models are expensive. Only Fable 5.2 sits on the dotted Pareto frontier (and only because it ekes out the highest index score). Every other Claude model is being beaten on cost and intelligence by something else. How much more expensive are they? It’s hard tell because the cost axis of this plot is logarithmic, not linear. This is a common practice in model benchmark data visualization, even though it visualizes cost-differences inconsistently to a decision-maker, because it keeps the inexpensive models visually separable on the same axis as the ultra-expensive high end. We can do better: express costs on a per-task basis (which better approximates how we, as end users, pick models for jobs) and linearize the plot. I’d also add bands of color to indicate which provider leads intelligence at a given price, since we choose providers — not particular models — when we negotiate contracts and buy subscriptions. Click and drag to zoom. A linear scale clarifies the cost difference between Anthropic’s models and their closest competitors in the index. It’s also a better visual aid for decisions: if you want to budget anywhere between $0.25 and $25.00 for an Intelligence-Index-shaped task, OpenAI’s models offer the most int for your buck. Beyond that point, Claude Fable 5.2 grants +0.74 int for 4.3×(!!) the price of GPT-6.3 Astra. Note that OpenAI and Anthropic charge the same prices per token right now ( $40/M input, $8/M output for Fable and Astra). Differences in tokens-per-task drive the cost-per-task numbers above. Claude models use many, many more tokens to complete the same work. I don’t really care about token counts or token prices in isolation; if you’re doing tasks, look to cost per task. If you’re paying API rates for Anthropic models and Dario isn’t holding your dog at gunpoint, consider switching. If you’re at Anthropic and feel invested in building a platform rather than an app, find the nearest Product Manager Product-scented Member of Technical Staff and shake vigorously. If you publish benchmarks, don’t force us to read logarithmic axes. They are a fine default for maintaining visual separation, but you’re probably writing a big-galoot SPA anyway: let users switch to scrub-able linear plots or — better yet! — provide raw rollout-level data we can visualize ourselves.</div>
+    </div>
+    <div class="col zh">
+      <div class="lang-tag">📝 中文翻译</div>
+      <div class="col-title">不支付Claude API价格</div>
+      <div class="col-content">如果你支付克劳德的API价格，你确定他们没有欺骗你吗？也许你正在构建一个使用Anthropic的智能模型的应用程序。也许你在Pi中使用Opus 5.5。也许，像我一样，你正在开发一个小基准，你只是想看看Anthropic的模型是如何堆叠的。我想他们可能在骗你。Anthropic的API被证明是如此昂贵，并且产生了如此不具竞争力的价格结果，以至于我完全放弃了Claude的分析。也许你花了雇主的钱，却漠不关心；我自己花钱。诶呀所有的模型选择建议都很含糊，可能会发生变化。实验室一直在发布新型号，定价也随着商业战略的变化而变化。也许这些API明天会很便宜，或者Dario会开始让你将Claude订阅与其他工具一起使用。1我的目标是突出成本情报前沿，尽管它很灵活。基准也是讨论模型能力的一种臭名昭著的草率方式。有时他们是骗子。有时它们充满了未经审查的垃圾。它们要么是开放的（即饱和的），要么是封闭的（即难以捉摸的）。与我共事过的大多数人都阅读了基准测试，但仍然对它们持保留态度——我们不是追随市场，而是追随市场。为一项任务选择一个模型是炒作、轶事、本土实验和个人品味的混合体。那么，我凭什么发布全面禁令呢？当你冒险进入成本情报前沿时，这个选择并不十分复杂。在固定能力下，每个任务的成本差异如此之大，以至于出现了一个类别错误：Anthropic的API没有作为平台定价。人工分析发布了一个智能指数，该指数由大量以任务为中心的较窄基准聚合而成。如果你想质疑我对元基准的选择，可以质疑这个脚注。3智能指数对Anthropic的API定价有何说明？它发布了标准的基准风格散点图：x轴上运行完整评估面板的成本，y轴上的指数得分。Anthropic的模型很贵。只有寓言5.2位于帕累托边界上（这只是因为它勉强获得了最高的指数得分）。其他克劳德模型在成本和智能方面都被其他东西打败了。它们贵多少？很难说，因为这个图的成本轴是对数的，而不是线性的。这是模型基准数据可视化中的一种常见做法，尽管它对决策者的成本差异可视化不一致，因为它使廉价模型与超昂贵的高端模型在同一轴上保持视觉上的可分离性。我们可以做得更好：以每项任务为基础表示成本（这更接近我们作为最终用户为工作选择模型的方式），并将图线性化。我还会添加颜色带，以指示哪个提供商以给定的价格领先情报，因为我们在谈判合同和购买订阅时选择提供商，而不是特定的型号。单击并拖动以缩放。线性尺度阐明了Anthropic模型与其在指数中最接近的竞争对手之间的成本差异。这也是一个更好的决策视觉辅助工具：如果你想为一项智力指数形状的任务预算在0.25美元到25.00美元之间，OpenAI的模型可以为你提供最划算的回报。除此之外，Claude Fable 5.2以4.3×（！！）的价格授予+0.74 int的GPT-6.3 Astra。请注意，OpenAI和Anthropic目前对每个代币收取相同的价格（Fable和Astra的投入为40美元/M，产出为8美元/M）。每个任务的令牌差异推动了上述每个任务的成本数字。Claude模型使用许多、更多的代币来完成同样的工作。我真的不关心孤立的代币数量或代币价格；如果你在做任务，看看每项任务的成本。如果你为Anthropic模型支付API价格，而Dario没有用枪指着你的狗，那就考虑换一种。如果你在Anthropic，觉得投资于构建一个平台而不是一个应用程序，请找到最近的产品经理产品香味技术人员，并用力摇晃。如果你发布基准测试，不要强迫我们读取对数轴。它们是保持视觉分离的良好默认设置，但你可能无论如何都在编写一个大的galoot SPA：让用户切换到可擦洗的线性图，或者——更好！--提供我们可以可视化的原始推出级数据。</div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a class="btn btn-primary" href="https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html" target="_blank">🔗 查看英文原文</a>
+    <button class="btn btn-ghost" onclick="try{if(window.history.length>1){window.history.back();}else{window.close();}}catch(e){window.close();}">← 关闭</button>
+  </div>
+  <span class="footer-note">来源：HackerNews · AI资讯日报自动推送</span>
+</div>
+</body>
+</html>
