@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI资讯日报 2026-12-24 · 第3条</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:#f0f2f5;color:#1a1a1a;line-height:1.8;min-height:100vh;display:flex;flex-direction:column;}
+.header{background:linear-gradient(135deg,#0052cc 0%,#1a75ff 100%);color:#fff;padding:22px 32px;}
+.header-inner{max-width:1100px;margin:0 auto;}
+.header h1{font-size:20px;font-weight:700;margin-bottom:8px;}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.badge{background:rgba(255,255,255,.20);border-radius:20px;padding:3px 12px;font-size:12px;white-space:nowrap;}
+.main{flex:1;max-width:1100px;width:100%;margin:24px auto;padding:0 16px 16px;}
+.bilingual-wrapper{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.10);overflow:hidden;min-height:260px;}
+.col{padding:28px;}
+.col.en{background:#f7f9fc;border-right:1px solid #e5eaf0;}
+.lang-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0052cc;background:#e6eeff;border-radius:4px;padding:3px 10px;margin-bottom:14px;}
+.col.zh .lang-tag{color:#c0392b;background:#fdecea;}
+.col-title{font-size:17px;font-weight:700;line-height:1.5;color:#111;margin-bottom:14px;}
+.col-content{font-size:14px;line-height:1.95;color:#444;}
+.footer{max-width:1100px;width:100%;margin:0 auto;padding:14px 16px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;transition:all .15s ease;border:none;}
+.btn-primary{background:#0052cc;color:#fff;}
+.btn-ghost{background:#fff;color:#333;border:1px solid #d0d5dd;}
+.footer-note{font-size:12px;color:#aaa;}
+@media(max-width:640px){.bilingual-wrapper{grid-template-columns:1fr;}.col.en{border-right:none;border-bottom:1px solid #e5eaf0;}.header{padding:16px;}.col{padding:18px 16px;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <h1>🤖 AI资讯日报 · 中英双语对照</h1>
+    <div class="badges">
+      <span class="badge">📅 2026-12-24</span>
+      <span class="badge">第 3 条</span>
+      <span class="badge">📡 HackerNews</span>
+      <span class="badge">🔥 热度 81.9</span>
+    </div>
+  </div>
+</div>
+<div class="main">
+  <div class="bilingual-wrapper">
+    <div class="col en">
+      <div class="lang-tag">📝 English Original</div>
+      <div class="col-title">Nvidia Nemotron Dory2.0 4B: looped 4B competitive with Gemma 4 26B, Qwen 3.6 35B</div>
+      <div class="col-content">This is the BF16 GGUF version of NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 for llama.cpp. NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF is a 4B-parameter looped language model developed by NVIDIA. Built on a hybrid Gated DeltaProduct (GDP) and attention architecture and trained with Elastic Latent Recurrence, Dory2.0 scales inference compute by repeatedly applying a shared block of layers, increasing computation per token without adding parameters. The loop count can be adjusted during inference, allowing a single checkpoint to serve different compute budgets. In our evaluations, additional loops improve reasoning accuracy while reducing the number of generated tokens, enabling Dory2.0 to compete with substantially larger models. This model is ready for commercial or non-commercial use. Blog: Dory2.0 4B: A Looped Language Model That Teaches Itself Paper: One Model to Loop Them All: Elastic Latent Recurrence for Language Models Governing Download Terms: Use of this model is governed by the OpenMDW-1.1 model license . The model can be served with vLLM (an open-source inference engine) or llama.cpp. Note: Dory2.0 support in vLLM is under review in vllm-project/vllm#69214 . Until it is included in a vLLM release, install vLLM from dory2-rebase-20261103 . It adds the Dory2.0 model, per-request loop counts, last-loop KV caching, and self-speculative decoding ( loop_draft ) with prefix caching. VLLM_USE_PRECOMPILED=1 reuses the prebuilt vLLM kernels of the upstream commit the branch is based on ( 0b5a44fe08 ), avoiding local CUDA compilation. Validated context: 256K tokens. Lower --max-model-len if you are memory-constrained or want more KV-cache headroom at higher concurrency. We recommend two loops as the default starting point for a good balance between accuracy and compute. Most of the accuracy gain from looping comes from the second loop, with smaller gains beyond that (see the benchmarks ). Use one loop when minimizing compute per token is the priority. Consider four loops when additional accuracy matters more, particularly for agentic tasks such as Terminal-Bench and SWE-bench. Because higher loop counts can also reduce the number of generated tokens, evaluate the end-to-end latency and cost on your workload when choosing a setting. To use a different loop count, update n_recurrent_loops in --hf-overrides in the command above. By default, each loop keeps its own attention KV cache, so KV cache memory grows with the loop count. Last-loop KV caching instead keeps a single cache per recurrent attention layer where each loop overwrites the previous loop's entries, so the cache holds only the final loop's keys and values. This keeps the KV cache footprint at the one-loop size for any loop count, leaving more capacity for longer contexts or concurrent requests. To enable it, set recurrent_kv_cache_mode to "last_loop" . In our experiments, the accuracy with last-loop caching stays close to the per-loop mode with nearly unchanged output lengths (see the figure above). The same checkpoint drafts tokens at a lower loop count and verifies them at the request's loop count in a single pass, so no separate draft model is needed. The command above enables it with --speculative-config '{"method": "loop_draft", "num_speculative_tokens": 3, "draft_loops": 1}' ; draft_loops must be below n_recurrent_loops . Remove --speculative-config to serve without speculation.</div>
+    </div>
+    <div class="col zh">
+      <div class="lang-tag">📝 中文翻译</div>
+      <div class="col-title">Nvidia Nemotron Dory2.0 4B：循环4B与Gemma 4 26B、Qwen 3.6 35B竞争</div>
+      <div class="col-content">这是用于llama.cpp的NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16的BF16 GGUF版本。NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF是由NVIDIA开发的4B参数循环语言模型。Dory2.0基于混合门控增量产品（GDP）和注意力架构，并经过弹性潜在递归训练，通过重复应用共享的层块来扩展推理计算，在不添加参数的情况下增加每个令牌的计算量。在推理过程中可以调整循环计数，允许单个检查点为不同的计算预算提供服务。在我们的评估中，额外的循环提高了推理的准确性，同时减少了生成的令牌数量，使Dory2.0能够与更大的模型竞争。该型号可用于商业或非商业用途。博客：Dory2.04B:一个自学的循环语言模型论文：一个模型将它们全部循环：适用于下载条款的语言模型的弹性潜在递归：此模型的使用受OpenMDW-1.1模型许可证的约束。该模型可以使用vLLM（开源推理引擎）或llama.cpp。注：vLLM项目/vLLM#69214正在审查vLLM中的Dory2.0支持。在vLLM版本中包含vLLM之前，请从dory2-rebase-20261103安装vLLM。它添加了Dory2.0模型、每个请求的循环计数、最后一个循环KV缓存以及带有前缀缓存的自推测解码（loop_draft）。VLLM_USE_PRECOMPILED=1重用了分支所基于的上游提交的预构建VLLM内核（0b5a44fe08），避免了本地CUDA编译。已验证的上下文：256K令牌。如果您受到内存限制或希望在更高的并发性下获得更多的KV缓存余量，请降低最大模型长度。我们建议将两个循环作为默认起点，以在精度和计算之间取得良好平衡。循环的大部分精度增益来自第二个循环，除此之外的增益较小（见基准测试）。当优先考虑最小化每个令牌的计算量时，使用一个循环。当额外的准确性更重要时，考虑四个循环，特别是对于终端工作台和SWE工作台等代理任务。因为更高的循环计数也可以减少生成的令牌数量，所以在选择设置时，请评估端到端的延迟和工作负载的成本。要使用不同的循环计数，请在上面的命令中更新--hf覆盖中的n_recurrent_loops。默认情况下，每个循环都保留自己的注意力KV缓存，因此KV缓存内存会随着循环计数的增加而增长。最后一个循环KV缓存为每个循环注意层保留一个缓存，其中每个循环覆盖前一个循环的条目，因此缓存仅保存最后一个环路的键和值。这使得KV缓存占用空间在任何循环计数下都保持在一个循环大小，为更长的上下文或并发请求留下更多容量。要启用它，请将recurrent_kv_cache_mode设置为“last_loop”。在我们的实验中，最后一个循环缓存的精度接近每循环模式，输出长度几乎不变（见上图）。同一检查点以较低的循环计数起草令牌，并在单次通过请求的循环计数时对其进行验证，因此不需要单独的草案模型。上面的命令使用--speculative config'{“method”：“loop_draft”，“num_speculative_tokens”：3，“draft_loops”：1}'启用它；draft_loops必须低于n_recurrent_loops。删除--speculative配置以提供无推测的服务。</div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a class="btn btn-primary" href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF" target="_blank">🔗 查看英文原文</a>
+    <button class="btn btn-ghost" onclick="try{if(window.history.length>1){window.history.back();}else{window.close();}}catch(e){window.close();}">← 关闭</button>
+  </div>
+  <span class="footer-note">来源：HackerNews · AI资讯日报自动推送</span>
+</div>
+</body>
+</html>
