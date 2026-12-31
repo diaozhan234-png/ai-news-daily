@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI资讯日报 2026-12-31 · 第4条</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:#f0f2f5;color:#1a1a1a;line-height:1.8;min-height:100vh;display:flex;flex-direction:column;}
+.header{background:linear-gradient(135deg,#0052cc 0%,#1a75ff 100%);color:#fff;padding:22px 32px;}
+.header-inner{max-width:1100px;margin:0 auto;}
+.header h1{font-size:20px;font-weight:700;margin-bottom:8px;}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.badge{background:rgba(255,255,255,.20);border-radius:20px;padding:3px 12px;font-size:12px;white-space:nowrap;}
+.main{flex:1;max-width:1100px;width:100%;margin:24px auto;padding:0 16px 16px;}
+.bilingual-wrapper{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.10);overflow:hidden;min-height:260px;}
+.col{padding:28px;}
+.col.en{background:#f7f9fc;border-right:1px solid #e5eaf0;}
+.lang-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0052cc;background:#e6eeff;border-radius:4px;padding:3px 10px;margin-bottom:14px;}
+.col.zh .lang-tag{color:#c0392b;background:#fdecea;}
+.col-title{font-size:17px;font-weight:700;line-height:1.5;color:#111;margin-bottom:14px;}
+.col-content{font-size:14px;line-height:1.95;color:#444;}
+.footer{max-width:1100px;width:100%;margin:0 auto;padding:14px 16px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;transition:all .15s ease;border:none;}
+.btn-primary{background:#0052cc;color:#fff;}
+.btn-ghost{background:#fff;color:#333;border:1px solid #d0d5dd;}
+.footer-note{font-size:12px;color:#aaa;}
+@media(max-width:640px){.bilingual-wrapper{grid-template-columns:1fr;}.col.en{border-right:none;border-bottom:1px solid #e5eaf0;}.header{padding:16px;}.col{padding:18px 16px;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <h1>🤖 AI资讯日报 · 中英双语对照</h1>
+    <div class="badges">
+      <span class="badge">📅 2026-12-31</span>
+      <span class="badge">第 4 条</span>
+      <span class="badge">📡 HackerNews</span>
+      <span class="badge">🔥 热度 79.1</span>
+    </div>
+  </div>
+</div>
+<div class="main">
+  <div class="bilingual-wrapper">
+    <div class="col en">
+      <div class="lang-tag">📝 English Original</div>
+      <div class="col-title">How LLMs work, an intuitive and visual guide</div>
+      <div class="col-content">Suppose you type The capital of France is into a text box and press Enter. How would you write a program that responds with Paris ? LLMs do this by training a series of weights. When run through the model, these weights allow it to predict the next word. Before we dig into how LLMs work, though, it’s worth understanding a different kind of model for how you might predict the next word in a sentence. One of the simplest ways to predict the next word is through the bigram language model . It works by constructing a table where every row represents the probability of the next word given the current word. With this table, you can simply look at the current word’s row and sample from it. For example, given the sentence The capital of France is , you can look at the is row and take the next word according to its probability. In this case, we would get Paris 50% of the time and Berlin 30% of the time. Our vocabulary, however, can’t just be made up of words. Since we also have to predict punctuation and when to end our generation, we need to include these in our vocabulary as well. Each of these elements is considered a token in our vocabulary. Our example has a vocabulary of 12 tokens . To create the table for the bigram language model, we can take a large collection of text like the internet and count what comes next after a certain token. We can do this for every token in our vocabulary and then turn the counts into a probability. In this case, a bigram is a pair of consecutive tokens, that is then used to estimate the probability of the second token given the first. Up to this point, our bigram language model is just used to generate the next token. To generate full sentences, we can feed the generated token back into our bigram language model to generate the next token. We stop when we pick the end marker token. This type of text generation, where we feed each choice back into the next prediction, is autoregressive . The model generates text one token at a time, using its previous outputs as context for the next prediction. The obvious problem with this approach is that any sequence that ends in the word is will have the same probabilities. If our original sequence was The capital of Germany is , it would still use the is row to generate the next token, and output Paris , 50% of the time. One simple solution is to use more context. Instead of using just one token as our lookup key, we could use the last two tokens as our lookup key. Now France is and Germany is have separate rows. In fact, we don’t have to stop at two. We could look back 3 or 10 tokens. This, however, presents another problem. As we increase the number of tokens we look back, the size of our table grows exponentially. If we just look back tokens , we would have 20,736 entries in our table. The other problem is that the longer our lookup key gets, the less likely we are to have seen that exact sequence of tokens before. Suppose we want to write “Paris is the capital of France,” but our model never saw this sequence during training. Once we type Paris is , our model looks up those two tokens, but since it has never seen Paris is , every entry in that row is zero, and we have no way to sample the next token. Like our bigram language model, a transformer-based LLM predicts the next token by generating a probability distribution over all the tokens in our vocabulary. Given The capital of France is , we still want a list of 12 probabilities that we can sample from. In our bigram language model, we could look up these probabilities in our table.</div>
+    </div>
+    <div class="col zh">
+      <div class="lang-tag">📝 中文翻译</div>
+      <div class="col-title">LLM的工作原理，直观直观的指南</div>
+      <div class="col-content">假设您在文本框中键入“法国首都是”，然后按Enter键。你会如何编写一个响应Paris的程序？LLMs通过训练一系列的重量来做到这一点。当遍历模型时，这些权重允许它预测下一个单词。不过，在我们深入探讨LLM是如何工作的之前，有必要了解一种不同的模型，来预测句子中的下一个单词。预测下一个单词的最简单方法之一是通过二元组语言模型。它通过构建一个表来工作，其中每一行都表示给定当前单词的下一个单词的概率。使用此表，您可以简单地查看当前单词的行并从中采样。例如，给定句子“the capital of France is”，您可以查看该行并根据其概率获取下一个单词。在这种情况下，我们将有50%的时间去巴黎，30%的时间去柏林。然而，我们的词汇不能仅仅由单词组成。由于我们还必须预测标点符号以及何时结束我们这一代人，我们也需要将它们纳入我们的词汇中。这些元素中的每一个都被认为是我们词汇中的象征。我们的示例有12个标记的词汇表。为了创建二元组语言模型的表，我们可以像互联网一样收集大量文本，并计算某个令牌后的后续内容。我们可以对词汇表中的每个标记都这样做，然后将计数转化为概率。在这种情况下，二元组是一对连续的令牌，然后用于估计给定第一个令牌的第二个令牌的概率。到目前为止，我们的二元组语言模型只是用于生成下一个令牌。为了生成完整的句子，我们可以将生成的标记反馈到我们的二元组语言模型中，以生成下一个标记。当我们选择结束标记令牌时，我们停止了。这种类型的文本生成是自回归的，我们将每个选择反馈到下一个预测中。该模型一次生成一个令牌的文本，使用其先前的输出作为下一个预测的上下文。这种方法的一个明显问题是，任何以单词is结尾的序列都有相同的概率。如果我们的原始序列是“德国首都是”，它仍将使用is行生成下一个令牌，并在50%的时间里输出巴黎。一个简单的解决方案是使用更多的上下文。我们可以使用最后两个令牌作为查找密钥，而不是只使用一个令牌作为我们的查找密钥。现在法国和德国已经分道扬镳。事实上，我们不必停在两点。我们可以回顾3到10个代币。然而，这带来了另一个问题。当我们增加令牌的数量时，我们回头看，表的大小呈指数级增长。如果我们回顾一下令牌，我们的表中将有20736个条目。另一个问题是，我们的查找键越长，我们以前就越不可能看到确切的令牌序列。假设我们想写“巴黎是法国的首都”，但我们的模型在训练中从未见过这个序列。一旦我们键入Paris is，我们的模型就会查找这两个令牌，但由于它从未见过Paris is，因此该行中的每个条目都是零，我们无法对下一个令牌进行采样。与我们的二元组语言模型一样，基于转换器的LLM通过在我们词汇表中的所有标记上生成概率分布来预测下一个标记。考虑到法国的首都是，我们仍然希望得到一份可以抽样的12种可能性的清单。在我们的二元组语言模型中，我们可以在表中查找这些概率。</div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a class="btn btn-primary" href="https://www.jonathanlhuang.com/llms/" target="_blank">🔗 查看英文原文</a>
+    <button class="btn btn-ghost" onclick="try{if(window.history.length>1){window.history.back();}else{window.close();}}catch(e){window.close();}">← 关闭</button>
+  </div>
+  <span class="footer-note">来源：HackerNews · AI资讯日报自动推送</span>
+</div>
+</body>
+</html>
