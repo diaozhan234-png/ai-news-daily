@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI资讯日报 2026-12-31 · 第5条</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:#f0f2f5;color:#1a1a1a;line-height:1.8;min-height:100vh;display:flex;flex-direction:column;}
+.header{background:linear-gradient(135deg,#0052cc 0%,#1a75ff 100%);color:#fff;padding:22px 32px;}
+.header-inner{max-width:1100px;margin:0 auto;}
+.header h1{font-size:20px;font-weight:700;margin-bottom:8px;}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.badge{background:rgba(255,255,255,.20);border-radius:20px;padding:3px 12px;font-size:12px;white-space:nowrap;}
+.main{flex:1;max-width:1100px;width:100%;margin:24px auto;padding:0 16px 16px;}
+.bilingual-wrapper{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.10);overflow:hidden;min-height:260px;}
+.col{padding:28px;}
+.col.en{background:#f7f9fc;border-right:1px solid #e5eaf0;}
+.lang-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0052cc;background:#e6eeff;border-radius:4px;padding:3px 10px;margin-bottom:14px;}
+.col.zh .lang-tag{color:#c0392b;background:#fdecea;}
+.col-title{font-size:17px;font-weight:700;line-height:1.5;color:#111;margin-bottom:14px;}
+.col-content{font-size:14px;line-height:1.95;color:#444;}
+.footer{max-width:1100px;width:100%;margin:0 auto;padding:14px 16px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;transition:all .15s ease;border:none;}
+.btn-primary{background:#0052cc;color:#fff;}
+.btn-ghost{background:#fff;color:#333;border:1px solid #d0d5dd;}
+.footer-note{font-size:12px;color:#aaa;}
+@media(max-width:640px){.bilingual-wrapper{grid-template-columns:1fr;}.col.en{border-right:none;border-bottom:1px solid #e5eaf0;}.header{padding:16px;}.col{padding:18px 16px;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <h1>🤖 AI资讯日报 · 中英双语对照</h1>
+    <div class="badges">
+      <span class="badge">📅 2026-12-31</span>
+      <span class="badge">第 5 条</span>
+      <span class="badge">📡 Ars Technica</span>
+      <span class="badge">🔥 热度 87.8</span>
+    </div>
+  </div>
+</div>
+<div class="main">
+  <div class="bilingual-wrapper">
+    <div class="col en">
+      <div class="lang-tag">📝 English Original</div>
+      <div class="col-title">2026 was the year that AI changed security forever</div>
+      <div class="col-content">The biggest security stories of 2026 were dominated by AI. In some cases, the AI was being hacked. In others, AI systems assisted in vulnerability discoveries that wouldn’t have been possible otherwise. Elsewhere, it helped unleash attacks with unprecedented speed. And of course, the role of AI in security was hyped to shameful, never-before-seen levels. Muse, Meta’s extraordinarily privileged agentic assistant, was the poster child for AI security failures so severe that they pose a clear and present danger not only to users but potentially to non-AI users who interact with them. Within days of CEO and founder Mark Zuckerberg declaring that Muse was “built from the ground up for privacy and security,” researcher Patrick Wardle discovered a zero-day vulnerability that gave installed apps and terminal commands complete control of the agent . The breadth of Muse capabilities is dizzying. The assistant can book appointments, fill out forms, handle customer service requests, make purchases, generate images, create documents, and connect to apps and services. When a task requires a tool or app that doesn’t exist, Muse can create one on the fly. For the assistant to do any of these things, though, it first must have authenticated access to a user’s most sensitive apps and data. That means WhatsApp, email, calendar, social media accounts, and just about any other service that connects to the Internet. Because the app runs on macOS, it also requires permissions for a broad range of operating system-restricted device resources, like writing files to disk, accessing the mic and camera, and monitoring location and calendars. The zero-day completely left some of those default macOS protections undone. With Muse installed, any terminal command—for instance, one generated through the surprisingly effective ClickFix attack campaign —could access the token that authenticated users to their Meta account. Any installed app could do the same. With possession of the token, an attacker could divert the endpoint that processed chat transcriptions. Instead of it occurring on a Meta server, it could happen on one controlled by the attacker. With control of the endpoint, attackers could intercept user inputs to Muse. Even worse, the attacker could control the resulting output. And because Muse has access to just about every user resource, the output had the potential to do scary things. Proof-of-concept attacks Wardle developed could perform functions like writing malicious files to disk and snapping pictures, in many cases with no indication to the user. The vulnerability, which Meta ultimately mitigated, was the result of several poorly thought-out design decisions. So much for the promise that security and privacy were built into Muse from the start. Not to be outdone, Anthropic’s Claude, OpenAI’s Codex, and Nous Research’s Hermes could be used to autonomously install malicious apps on networks of some of the world’s largest organizations. That’s because the agent platforms blindly installed apps referenced in llms.txt and llms-full.txt files, an emerging convention that websites employ to provide machine-readable summaries of the site’s content and its high-level structure. (Think of these files as the AI equivalent of the robots.txt standard.) The problem is that llms.txt and llms-full.txt files on thousands of sites instruct visiting agents to install non-existent open source files. An experiment performed by researchers at a stealth startup in Israel tested how AI agents responded when they encountered these instructions. So they created phone-home apps, registered them under some of the non-existent app names, and sat back and waited to see what would happen. Within an hour, the researchers received a phone-home response from a Fortune 500 company. Over time, they got a few dozen more, some from more Fortune 500 companies and others from startups. Their beacon also recorded the chain of parent processes that spawned each install, ultimately revealing that coding agents including Claude, Codex, and Hermes were all involved. “The trust model is broken,” Alon Hertz, one of the researchers, wrote in an interview. “Agents treat vendor docs as ground truth and don’t question them—and neither do the humans supervising them. Agentic AI usage is exploding, and agents are spreading across every layer—SaaS, cloud, endpoint. As they multiply, so does the supply-chain surface, and today’s guards don’t cover it.” Other examples of AI security that isn’t ready for prime time included Microsoft Copilot coughing up passwords , OpenClaw giving untrusted users admin access , and a “swarm” of OpenAI agents hacking Hugging Face . 2026 was the year that AI supercharged vulnerability discovery. Exhibit A was Mozilla’s use of Anthropic’s Mythos to ferret out 271 Firefox security flaws over two months. Mozilla said the results produced “almost no false positives.” Of the 271 bugs found, 180 were sec-high, Mozilla’s highest designation for internally reported vulnerabilities. The key to the success was (1) the use of two LLMs, one to find vulnerabilities and the other to filter out the chaff—and (2) a custom-built harness to guide the LLMs. Mozilla has hardly been alone in using AI to find vulnerabilities. In recent months, plenty of other organizations—including Google and Microsoft—have fixed record numbers of vulnerabilities with the help of AI as well. AI agent platforms emerged this year as a major threat to defenders. A good example was the response to NemesIIS, a critical Windows vulnerability that Microsoft fixed earlier this month. Within a few hours, the Internet was rife with autonomous attacks waged by AI agents . Artex, an agentic AI offensive framework used by whitehats and blackhats alike, was the platform of choice. Using it, hackers were able to automate multiple attack chains on thousands of targets in a small fraction of the time traditional methods required.</div>
+    </div>
+    <div class="col zh">
+      <div class="lang-tag">📝 中文翻译</div>
+      <div class="col-title">2026年是人工智能永远改变安全的一年</div>
+      <div class="col-content">2026年最大的安全事件是由人工智能主导的。在某些情况下，人工智能遭到了黑客攻击。在其他情况下，人工智能系统有助于发现漏洞，否则是不可能的。在其他地方，它帮助以前所未有的速度发动攻击。当然，人工智能在安全方面的作用被夸大到了前所未有的可耻水平。Meta的特权代理助理Muse是人工智能安全故障的典型代表，这些故障非常严重，不仅对用户，而且可能对与他们互动的非人工智能用户构成明显和现实的危险。在首席执行官兼创始人马克·扎克伯格宣布Muse是“为隐私和安全而从头开始构建的”几天内，研究人员帕特里克·沃德尔发现了一个零日漏洞，该漏洞使安装的应用程序和终端命令完全控制了代理。Muse功能的广度令人眼花缭乱。该助手可以预约、填写表格、处理客户服务请求、购物、生成图像、创建文档以及连接到应用程序和服务。当任务需要一个不存在的工具或应用程序时，Muse可以动态创建一个。不过，要让助手做这些事情，它首先必须对用户最敏感的应用程序和数据进行身份验证。这意味着WhatsApp、电子邮件、日历、社交媒体帐户以及几乎任何其他连接到互联网的服务。由于该应用程序在macOS上运行，因此它还需要对一系列受操作系统限制的设备资源拥有权限，例如将文件写入磁盘、访问麦克风和摄像头以及监控位置和日历。零日完全取消了一些默认的macOS保护。安装Muse后，任何终端命令（例如，通过令人惊讶的有效ClickFix攻击活动生成的命令）都可以访问对用户的Meta帐户进行身份验证的令牌。任何已安装的应用程序都可以做到这一点。拥有令牌后，攻击者可以转移处理聊天记录的端点。它可能发生在攻击者控制的服务器上，而不是发生在元服务器上。通过控制端点，攻击者可以拦截用户对Muse的输入。更糟糕的是，攻击者可以控制由此产生的输出。而且由于Muse几乎可以访问每个用户资源，因此输出有可能做出可怕的事情。Wardle开发的概念验证攻击可以执行将恶意文件写入磁盘和拍照等功能，在许多情况下，用户没有任何指示。Meta最终缓解了该漏洞，这是几个考虑不周的设计决策的结果。Muse从一开始就内置了安全和隐私的承诺。不甘示弱，Anthropic的Claude、OpenAI的Codex和Nous Research的Hermes可用于在世界上一些最大组织的网络上自主安装恶意应用程序。这是因为代理平台盲目安装了llms.txt和llms-full.txt文件中引用的应用程序，这是一种新兴的惯例，网站采用这种惯例来提供网站内容及其高级结构的机器可读摘要。（将这些文件视为与robots.txt标准相当的AI文件。）问题是，数千个网站上的llms.txt和llms-full.txt文件指示访问代理安装不存在的开源文件。以色列一家隐形初创公司的研究人员进行的一项实验测试了人工智能代理在遇到这些指令时的反应。因此，他们创建了手机主页应用程序，在一些不存在的应用程序名称下注册，然后坐下来等着看会发生什么。在一个小时内，研究人员收到了一家财富500强公司的电话回复。随着时间的推移，他们又获得了几十家，其中一些来自更多的财富500强公司，另一些来自初创公司。他们的信标还记录了产生每个安装的父进程链，最终揭示了包括Claude、Codex和Hermes在内的编码代理都参与其中。其中一名研究人员阿隆·赫兹在接受采访时写道：“信任模式被打破了。”。“代理将供应商文档视为基本事实，不会质疑它们，监督它们的人也不会质疑它们。代理人工智能的使用正在爆炸式增长，代理正在传播到每一层——SaaS、云、端点。随着它们的增加，供应链也会浮出水面，而今天的警卫并没有覆盖它。”其他还没有准备好迎接黄金时段的人工智能安全的例子包括微软Copilot破解密码、OpenClaw为不受信任的用户提供管理权限，以及一群OpenAI代理黑客Hugging Face。2026年是人工智能加速漏洞发现的一年。证据A是Mozilla在两个月内利用Anthropic的Mythos发现了271个Firefox安全漏洞。Mozilla表示，结果“几乎没有误报”。在发现的271个漏洞中，有180个是秒级漏洞，这是Mozilla内部报告漏洞的最高级别。成功的关键在于：（1）使用两个LLM，一个用于发现漏洞，另一个用于过滤无用信息；（2）使用定制的工具来指导LLM。Mozilla并不是唯一一个使用人工智能发现漏洞的公司。近几个月来，包括谷歌和微软在内的许多其他组织也在人工智能的帮助下修复了创纪录的漏洞数量。今年，人工智能代理平台成为防御者的主要威胁。一个很好的例子是对NemesIIS的响应，这是微软本月早些时候修复的一个关键的Windows漏洞。在几个小时内，互联网上充斥着人工智能代理发起的自主攻击。Artex是白帽子和黑帽子都使用的代理AI攻击框架，是首选平台。使用它，黑客能够在传统方法所需时间的一小部分内，自动对数千个目标进行多个攻击链。</div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a class="btn btn-primary" href="https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/" target="_blank">🔗 查看英文原文</a>
+    <button class="btn btn-ghost" onclick="try{if(window.history.length>1){window.history.back();}else{window.close();}}catch(e){window.close();}">← 关闭</button>
+  </div>
+  <span class="footer-note">来源：Ars Technica · AI资讯日报自动推送</span>
+</div>
+</body>
+</html>
